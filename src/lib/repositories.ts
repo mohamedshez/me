@@ -5,6 +5,8 @@ export const CACHE_SECONDS = 86400;
 export const NEW_PROJECT_DAYS = 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // The portfolio itself; other repositories that point here have no website of their own.
+// Reviewed 2026-12-03: the legacy flood-monitor demo returns 404. Keep its source link.
+const UNAVAILABLE_HOMEPAGES = new Set(["shez.netlify.app"]);
 const PORTFOLIO_HOSTS = new Set(["shez.app", "www.shez.app"]);
 
 // Used exclusively on the server before any external data reaches HTML/JSON.
@@ -48,7 +50,8 @@ export function normalizeRepositories(input: unknown): Repository[] {
     const language = typeof raw.language === "string" ? raw.language : null;
     const displayed = [raw.name, description, language, topics, raw.homepage];
     if (isExcluded(displayed)) continue;
-    const publicHomepage = raw.fork === true ? null : safePublicUrl(raw.homepage);
+    const candidateHomepage = raw.fork === true ? null : safePublicUrl(raw.homepage);
+    const publicHomepage = candidateHomepage && !UNAVAILABLE_HOMEPAGES.has(new URL(candidateHomepage).hostname) ? candidateHomepage : null;
     const homepage = publicHomepage && raw.name !== "me" && PORTFOLIO_HOSTS.has(new URL(publicHomepage).hostname) ? null : publicHomepage;
     const pushedAt = isoDate(raw.pushed_at);
     unique.set(raw.id, {
@@ -95,4 +98,16 @@ export function newRepositories(repositories: readonly Repository[], now = new D
 /** Up to three most recently pushed repositories from the last 180 days, minus any already highlighted. */
 export function recentRepositories(repositories: readonly Repository[], now = new Date(), skip?: ReadonlySet<number>): Repository[] {
   return newestBy(repositories, repo => repo.pushedAt, now.getTime() - 180 * DAY_MS, skip);
+}
+
+/** Recent activity is evidence of a push, not a claim about maintenance or deployment. */
+export function isRecentlyUpdated(repo: Repository, now = new Date()): boolean {
+  const pushed = repo.pushedAt ? Date.parse(repo.pushedAt) : NaN;
+  return highlightable(repo) && Number.isFinite(pushed) && pushed <= now.getTime() && pushed >= now.getTime() - 60 * DAY_MS;
+}
+
+/** Refuse indefinitely stale content when GitHub is unavailable. Daily visibility window. */
+export function isFreshFeed(fetchedAt: string | null, now = Date.now()): boolean {
+  const fetched = fetchedAt ? Date.parse(fetchedAt) : NaN;
+  return Number.isFinite(fetched) && fetched <= now && now - fetched < CACHE_SECONDS * 1000;
 }

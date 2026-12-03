@@ -24,41 +24,40 @@ npm run test:e2e
 - Next.js Data Cache retains the normalized feed for **24 hours**. After it expires, the next request triggers revalidation. This is request-driven daily refresh, not a midnight job; an idle website makes no scheduled GitHub requests.
 - A visible tab left open refreshes its server-rendered content once every 24 hours. There is no five-minute polling or refresh-on-focus.
 - The homepage highlights the three most recently pushed non-fork, non-archived repositories within the last 180 days, excluding this portfolio repository. Dates are repository push dates, not claims about authorship or contributions.
-- KASH remains the featured production project. Its source is private, so its approved public details and environment links are maintained explicitly.
+- Selected public projects receive curated summaries, technologies, and checked demo links. Every curated project must also exist in the current public repository feed; missing, hidden, archived, or forked entries are omitted.
 - Add the `portfolio-hide` GitHub topic to a public repository to omit it on the next daily refresh.
 - An upstream fork is labelled as a fork; its upstream homepage is not promoted as a personally owned live application.
-- If GitHub is unavailable, approved application links remain usable. A previously successful cached response can remain available during revalidation. A fresh installation with no cached response shows an honest unavailable state rather than an invented repository snapshot.
+- A public snapshot is usable for up to 24 hours. An expired or unavailable snapshot shows an honest unavailable state and omits project details, including curated routes. Visibility changes can take up to 24 hours to propagate; refresh does not claim instantaneous removal.
 
 ### Personal-only content policy
 
 The site describes Mohamed and his own work only. It does not ingest GitHub company, biography, organisation membership, LinkedIn content, employment history, or repository README text. Only owner-matched, explicitly public repository metadata is accepted. A server-side exclusion policy blocks restricted affiliations from names, descriptions, topics, languages, and destination links before rendering or API serialization. Private repositories are never queried or listed automatically.
 
-Keep biographical copy, social links, and approved application descriptions in `src/content/portfolio.ts`. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
+Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Private projects and their environment links must not appear in either file or the public CV. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
 
 ## Live applications
 
 | Application | Live address | Public source |
 | --- | --- | --- |
-| KASH.lv | https://kash.lv | Private |
 | OSINT | https://osint.shez.app | https://github.com/mohamedshez/worldosview |
 | WorldviewOS | https://worldviewos.shez.app | https://github.com/mohamedshez/worldview-ui |
 | shez.app | https://www.shez.app | https://github.com/mohamedshez/me |
 | Todo | https://todo.shez.app | https://github.com/mohamedshez/todo-app-nextjs |
 
-KASH also links to `dev.kash.lv`, `admin.kash.lv`, and `admin.dev.kash.lv`. These are destinations only; the portfolio does not proxy, authenticate to, or expose administration data.
+MotoPack and the AI Studio starter are source-only projects, with no verified browser demo. Repository homepages that point back to the portfolio are not represented as demos.
 
 ## Deploy on Vercel
 
-1. Create a **new** Vercel project named `shez-portfolio` for `mohamedshez/me` in the `shez-apps` team. Do not reuse the existing KASH project. Select Next.js, repository root, and Node.js 22. The workflow verifies the destination project name before building or deploying.
+1. Use the existing Vercel project named `shez-portfolio` for `mohamedshez/me` in the `shez-apps` team. Do not reuse another application’s project. Select Next.js, repository root, and Node.js 22. The workflow verifies the destination project name before building or deploying.
 2. In GitHub **Settings → Secrets and variables → Actions**, add three repository secrets:
    - `VERCEL_TOKEN`: a Vercel deployment token scoped to the correct team.
-   - `VERCEL_ORG_ID`: the Vercel team ID from the new project's settings.
-   - `VERCEL_PROJECT_ID`: the **new portfolio project's** ID, never the KASH project ID.
+   - `VERCEL_ORG_ID`: the Vercel team ID from the project's settings.
+   - `VERCEL_PROJECT_ID`: the dedicated portfolio project's ID.
    Keep tokens in the secrets UI; do not paste them into chat or commit them.
 3. Merge the portfolio PR into `main`; this runs checks only. When a larger feature set is ready, open **Actions → Portfolio CI and deployment → Run workflow**, select **main**, enable **Release the accumulated changes to www.shez.app**, and run it once. The production job validates configuration, runs checks, builds once with Vercel, runs browser smoke tests, creates the GitHub build tag, and deploys that exact artifact using `--prebuilt --prod`. Before the secrets are configured, the job stops with a precise setup error.
 4. `vercel.json` disables automatic Git deployments so there is one deployment path and production cannot bypass the test gate. Initial import/manual deployments are bootstrap operations; use the workflow for subsequent production releases.
-5. Add `www.shez.app` and `shez.app` to the **new** project's domain settings, then apply Vercel's displayed DNS records. The canonical default is `https://www.shez.app`; redirect the apex to `www`, or change `SITE_URL` in the portfolio project if you prefer the apex as canonical. Leave all existing application subdomains with their current projects.
-6. Optional: set server-only `GITHUB_TOKEN` in the portfolio Vercel project if public GitHub metadata needs a higher rate limit. No database or Python backend is needed.
+5. Add `www.shez.app` and `shez.app` to the project's domain settings, then apply Vercel's displayed DNS records. The canonical default is `https://www.shez.app`; redirect the apex to `www`, or change `SITE_URL` in the portfolio project if you prefer the apex as canonical. Leave all existing application subdomains with their current projects.
+6. The GitHub inventory uses unauthenticated public API requests. No GitHub token, database, or Python backend is needed at runtime.
 
 ## Versioning and CI/CD
 
@@ -79,13 +78,14 @@ Vercel preview environments instruct search engines not to index them. The live 
 
 Tailwind CSS 4 runs through the official `@tailwindcss/postcss` plugin. The Blueprint components use Tailwind utilities and `@apply`; theme tokens are defined in `src/app/globals.css` with `@theme inline`. Custom CSS handles the drawing grids and typography details. No runtime Tailwind CDN is used.
 
-The supplied Big O guide is retained in `docs/big-o-agent-guide.md` and required by `AGENTS.md`. See `docs/performance-audit.md` for measured boundaries and honest complexity costs. Repository filtering and normalization stay on the server. Only `/projects` receives the complete derived directory for interactive search, and it renders at most 24 entries per page. The homepage renders only three recent projects; about/detail routes receive no global repository array.
+The supplied Big O guide is retained in `docs/big-o-agent-guide.md` and required by `AGENTS.md`. See `docs/performance-audit.md` for measured boundaries and honest complexity costs. Repository filtering and normalization stay on the server. Only `/projects` receives the complete derived directory for interactive search, and it renders at most 24 entries per page. The homepage renders at most four selected projects and three recent projects; about/detail routes receive no global repository array.
 
 ## Project structure
 
 - `src/app`: page routes, metadata, and the sanitized `/api/projects` endpoint.
 - `src/components`: Blueprint interface and interactive project browsing.
-- `src/content/portfolio.ts`: approved personal content and application details.
+- `src/content/portfolio.ts`: approved personal content.
+- `src/content/projects.ts`: curated public project details, filtered on the server against the daily inventory.
 - `src/lib/github.ts`: server-only paginated GitHub ingestion and daily cache.
 - `src/lib/repositories.ts`: privacy boundary, safe links, and metadata normalization.
 - `scripts/build-version.mjs`: deterministic CI build identities and local build stamps.

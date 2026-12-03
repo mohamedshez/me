@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 test("portfolio routes render cleanly without excluded content", async ({ page, request }, info) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
-  for (const route of ["/", "/about", "/projects", "/work/kash-lv", "/sitemap"]) {
+  for (const route of ["/", "/about", "/projects", "/work/motopack", "/sitemap"]) {
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toBeVisible();
@@ -17,7 +17,7 @@ test("portfolio routes render cleanly without excluded content", async ({ page, 
   expect(data.repositories).toBeInstanceOf(Array);
   expect(JSON.stringify(data)).not.toMatch(/diaceutics|dxrx/i);
   const sitemap = await request.get("/sitemap.xml");
-  expect(await sitemap.text()).toContain("https://www.shez.app/work/kash-lv");
+  expect(await sitemap.text()).toContain("https://www.shez.app/work/motopack");
   expect(errors).toEqual([]);
   await page.goto("/");
   const versionResponse = await request.get("/api/version");
@@ -26,28 +26,32 @@ test("portfolio routes render cleanly without excluded content", async ({ page, 
   await expect(page.getByTestId("build-version")).toContainText(build.version);
   if (build.tagUrl) await expect(page.getByTestId("build-version").getByRole("link")).toHaveAttribute("href", build.tagUrl);
   expect(await page.content()).not.toContain('searchText');
-  // Homepage stays bounded: at most three new projects plus three recently updated ones.
-  expect(await page.locator('.just-added .project-card').count()).toBeLessThanOrEqual(3);
+  // Homepage stays bounded: four selected projects and three recently updated ones.
+  expect(await page.locator('.selected-card').count()).toBeLessThanOrEqual(4);
   expect(await page.locator('.project-grid .project-card:not(.project-card-new)').count()).toBeLessThanOrEqual(3);
   await fs.mkdir("artifacts", { recursive: true });
   await page.screenshot({ path: `artifacts/home-${info.project.name}.png`, fullPage: true });
   if (info.project.name === "mobile") await page.screenshot({ path: "artifacts/home-mobile-viewport.png" });
 });
 
-test("navigation, search, filters, environment links and theme work", async ({ page, isMobile }) => {
+test("navigation, technology search, source-only projects and theme work", async ({ page, isMobile }) => {
   await page.goto("/");
   if (isMobile) await page.getByRole("button", { name: "Open navigation" }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Projects", exact: true }).click();
   await expect(page).toHaveURL(/\/projects$/);
   const search = page.getByRole("searchbox", { name: "Search projects" });
-  await search.fill("KASH");
+  await search.fill("Jetpack Compose");
   await expect(page.locator(".directory-row")).toHaveCount(1);
-  await expect(page.getByRole("link", { name: "KASH.lv", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "MotoPack", exact: true })).toBeVisible();
+  await expect(page.locator('.directory-row a[href="https://www.shez.app"]')).toHaveCount(0);
   await search.fill("");
-  await page.getByRole("button", { name: "Live apps", exact: true }).click();
-  await expect(page.locator(".directory-row")).toHaveCount(5);
-  await page.getByRole("link", { name: "KASH.lv", exact: true }).click();
-  for (const url of ["https://kash.lv", "https://dev.kash.lv", "https://admin.kash.lv", "https://admin.dev.kash.lv"]) await expect(page.locator(`.environment-grid a[href="${url}"]`)).toHaveCount(1);
+  await page.getByRole("button", { name: "Live demos", exact: true }).click();
+  await expect(page.locator(".directory-row")).toHaveCount(4);
+  await page.getByRole("button", { name: "Updated in 60 days", exact: true }).click();
+  await expect(page.getByRole("link", { name: "MotoPack", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "MotoPack", exact: true }).click();
+  await expect(page.getByRole("link", { name: "View source on GitHub" })).toHaveAttribute("href", "https://github.com/mohamedshez/MotoPack");
+  await expect(page.getByRole("link", { name: "Open live demo" })).toHaveCount(0);
   await page.getByRole("button", { name: "Toggle colour theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
@@ -63,7 +67,7 @@ test("recruiters can see the portrait, broader skills, live portfolio and downlo
   await page.goto("/");
   const portrait = page.getByRole("img", { name: "Portrait of Mohamed Shez" });
   await expect(portrait).toBeVisible();
-  expect(await portrait.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => portrait.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   const cvLink = page.getByRole("link", { name: "Download CV (PDF)" }).first();
   await expect(cvLink).toBeVisible();
   const downloadEvent = page.waitForEvent("download");
@@ -79,7 +83,7 @@ test("recruiters can see the portrait, broader skills, live portfolio and downlo
     await expect(page.locator(".skills-section").getByText(skill, { exact: true })).toBeVisible();
   }
   await page.goto("/projects");
-  await page.getByRole("button", { name: "Live apps", exact: true }).click();
+  await page.getByRole("button", { name: "Live demos", exact: true }).click();
   await expect(page.locator('.directory-row a[href="/work/shez-portfolio"]').first()).toBeVisible();
   await expect(page.locator('.directory-row a[href="/projects/me"]')).toHaveCount(0);
   await page.goto("/work/shez-portfolio");
@@ -99,7 +103,7 @@ test("readable typography reflows at narrow widths and with enlarged text", asyn
   test.setTimeout(90000);
   for (const [width, rootSize] of [[320, 16], [768, 16], [1280, 32], [390, 32]]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ["/", "/about", "/projects", "/work/kash-lv", "/sitemap"]) {
+    for (const route of ["/", "/about", "/projects", "/work/motopack", "/sitemap"]) {
       await page.goto(route);
       await page.evaluate(size => { document.documentElement.style.fontSize = `${size}px`; }, rootSize);
       await page.evaluate(() => document.fonts.ready);
@@ -120,4 +124,16 @@ test("readable typography reflows at narrow widths and with enlarged text", asyn
       await expect(page.locator("footer p").first()).toHaveCSS("font-size", `${rootSize}px`);
     }
   }
+});
+
+
+test("removed private project routes disclose no project details", async ({ page, request }) => {
+  await page.goto("/work/unlisted-project");
+  // Next.js may send 200 after streaming begins; assert its not-found UI and noindex metadata.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This route leads nowhere.");
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
+  // A requested URL may occur in the router payload; visible text and outgoing links must not disclose it.
+  expect(await page.locator("main").innerText()).not.toMatch(/unlisted-project|private source/i);
+  const sitemap = await request.get("/sitemap.xml");
+  expect(await sitemap.text()).not.toMatch(/unlisted-project/i);
 });

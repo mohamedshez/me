@@ -15,13 +15,13 @@ test("large directory joins known apps once, keeps every other repository, and n
   const repositories = Array.from({ length: 600 }, (_, id) => makeRepo(id));
   const privateApp = { ...live, slug: "private", repository: null };
   const entries = buildDirectory(repositories, [live, privateApp]);
-  assert.equal(entries.length, 601);
-  assert.equal(new Set(entries.map(entry => entry.id)).size, 601);
+  assert.equal(entries.length, 600);
+  assert.equal(new Set(entries.map(entry => entry.id)).size, 600);
   assert.equal(entries[0].source, repositories[42].url);
-  assert.equal(entries[0].description, repositories[42].description);
+  assert.equal(entries[0].description, live.summary);
   assert.equal(entries.filter(entry => entry.href === "/projects/repo-42").length, 0);
-  assert.equal(entries[1].source, null);
-  assert.equal(entries[1].private, true);
+  assert.ok(entries.every(entry => entry.source !== null));
+  assert.ok(!entries.some(entry => entry.id === "app:private"));
   const index = indexRepositories(repositories);
   assert.equal(index.get("repo-599"), repositories[599]);
   assert.equal(index.get("missing"), undefined);
@@ -33,7 +33,7 @@ test("search matches app names and repository text, language and topics without 
   assert.equal(filterDirectory(entries, "all", ""), entries);
   assert.equal(filterDirectory(entries, "all", "  TYPESCRIPT  ").length, 3);
   assert.equal(filterDirectory(entries, "all", "maps").length, 3);
-  assert.equal(filterDirectory(entries, "all", "application 42")[0], entries[0]);
+  assert.equal(filterDirectory(entries, "all", "Fallback")[0], entries[0]);
   assert.equal(filterDirectory(entries, "live", "Live product").length, 1);
   assert.equal(filterDirectory(entries, "forks", "")[0].name, "repo-1");
   assert.equal(filterDirectory(entries, "archived", "")[0].name, "repo-2");
@@ -93,4 +93,20 @@ test("newly created repositories are highlighted automatically and leave the rec
 test("the directory marks new repositories for the client", () => {
   const entries = buildDirectory([makeRepo(1, { createdAt: "2026-11-16T00:00:00Z" }), makeRepo(2)], [], new Date("2026-11-17"));
   assert.deepEqual(entries.map(entry => entry.isNew), [true, false]);
+});
+
+test("curated projects disappear when public visibility is missing or withdrawn", () => {
+  assert.deepEqual(buildDirectory([], [live]), []);
+  const entries = buildDirectory([makeRepo(1)], [live, { ...live, repository: null }]);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].name, "repo-1");
+  assert.ok(!JSON.stringify(entries).includes("Live product"));
+});
+
+test("recent and live filters distinguish code activity from deployed demos", () => {
+  const now = new Date("2026-12-03");
+  const entries = buildDirectory([makeRepo(42, { pushedAt: "2026-12-02" }), makeRepo(5)], [{ ...live, url: null, technologies: ["Jetpack Compose"] }], now);
+  assert.equal(filterDirectory(entries, "recent", "").length, 1);
+  assert.equal(filterDirectory(entries, "live", "").length, 0);
+  assert.equal(filterDirectory(entries, "all", "Jetpack Compose").length, 1);
 });

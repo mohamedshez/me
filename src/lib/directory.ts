@@ -1,4 +1,4 @@
-import { isNewRepository } from "./repositories";
+import { isNewRepository, isRecentlyUpdated } from "./repositories";
 import type { AppProject, Repository } from "./types";
 
 export type DirectoryEntry = {
@@ -9,7 +9,8 @@ export type DirectoryEntry = {
   website: string | null;
   source: string | null;
   language: string | null;
-  private: boolean;
+  recent: boolean;
+  technologies: string[];
   fork: boolean;
   archived: boolean;
   pushedAt: string | null;
@@ -17,7 +18,7 @@ export type DirectoryEntry = {
   isNew: boolean;
   searchText: string;
 };
-export type DirectoryFilter = "all" | "live" | "source" | "forks" | "archived";
+export type DirectoryFilter = "all" | "live" | "recent" | "source" | "forks" | "archived";
 export const DIRECTORY_PAGE_SIZE = 24;
 
 // Only the requested page allocates a slice, capped at 24 references.
@@ -36,7 +37,7 @@ export function indexRepositories(repositories: readonly Repository[]): Readonly
 }
 
 function searchable(entry: Omit<DirectoryEntry, "searchText">, topics: readonly string[]): DirectoryEntry {
-  return { ...entry, searchText: `${entry.name} ${entry.description} ${entry.language ?? ""} ${topics.join(" ")}`.toLowerCase() };
+  return { ...entry, searchText: `${entry.name} ${entry.description} ${entry.language ?? ""} ${entry.technologies.join(" ")} ${topics.join(" ")}`.toLowerCase() };
 }
 
 // Server transformation: O(n + a + s) time and space, where s is text length.
@@ -46,13 +47,14 @@ export function buildDirectory(repositories: readonly Repository[], applications
   const linked = new Set<string>();
   const entries: DirectoryEntry[] = [];
   for (const app of applications) {
-    if (app.repository) linked.add(app.repository);
     const repo = app.repository ? byName.get(app.repository) : undefined;
+    if (!repo || repo.fork || repo.archived) continue;
+    linked.add(repo.name);
     entries.push(searchable({
-      id: `app:${app.slug}`, name: app.name, description: repo?.description || app.summary,
+      id: `app:${app.slug}`, name: app.name, description: app.summary,
       href: `/work/${app.slug}`, website: app.url, source: repo?.url ?? null,
-      language: repo?.language ?? null, private: !app.repository, fork: false,
-      archived: false, pushedAt: repo?.pushedAt ?? null, live: true, isNew: repo ? isNewRepository(repo, now) : false,
+      language: repo.language, recent: isRecentlyUpdated(repo, now), technologies: app.technologies, fork: false,
+      archived: false, pushedAt: repo?.pushedAt ?? null, live: !!app.url, isNew: repo ? isNewRepository(repo, now) : false,
     }, repo?.topics ?? []));
   }
   for (const repo of repositories) {
@@ -60,7 +62,7 @@ export function buildDirectory(repositories: readonly Repository[], applications
     entries.push(searchable({
       id: `repo:${repo.id}`, name: repo.name, description: repo.description || "Explore this project on GitHub.",
       href: `/projects/${repo.name}`, website: repo.homepage, source: repo.url,
-      language: repo.language, private: false, fork: repo.fork, archived: repo.archived,
+      language: repo.language, recent: isRecentlyUpdated(repo, now), technologies: repo.language ? [repo.language] : [], fork: repo.fork, archived: repo.archived,
       pushedAt: repo.pushedAt, live: false, isNew: isNewRepository(repo, now),
     }, repo.topics));
   }
@@ -74,7 +76,7 @@ export function filterDirectory(entries: readonly DirectoryEntry[], filter: Dire
   if (filter === "all" && !term) return entries;
   return entries.filter(entry => {
     const category = filter === "all" || (filter === "live" && entry.live) ||
-      (filter === "source" && entry.source !== null) || (filter === "forks" && entry.fork) ||
+      (filter === "recent" && entry.recent) || (filter === "source" && entry.source !== null) || (filter === "forks" && entry.fork) ||
       (filter === "archived" && entry.archived);
     return category && (!term || entry.searchText.includes(term));
   });
