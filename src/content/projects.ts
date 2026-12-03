@@ -1,5 +1,15 @@
 import type { AppProject } from "@/lib/types";
 
+// Explicitly approved public summaries, not data from private GitHub repositories.
+// Do not add private repository names, URLs, clients, environments, or activity.
+export const approvedPrivateProjects: AppProject[] = [{
+  slug: "kash-lv", name: "KASH.lv", category: "Web · Latvian marketplace",
+  summary: "A live marketplace for Latvia, developed and maintained by me. An ongoing product spanning user-facing design, full-stack development, and production maintenance.",
+  url: "https://kash.lv", liveCheckedAt: "2026-12-03", repository: null, sourceVisibility: "private",
+  technologies: [], responsibility: "Development & ongoing maintenance",
+  notes: ["A public-facing marketplace for Latvia.", "I develop and maintain the product, from the user-facing experience through ongoing improvements.", "The source code is private. Explore the public website for an overview of the product."],
+}];
+
 // Server-consumed editorial copy. Every record must join the current sanitized public feed.
 // Source: public repository metadata and author-reviewed documentation, checked 2026-12-03.
 // Never import this catalogue into a Client Component; send only visibility-checked entries.

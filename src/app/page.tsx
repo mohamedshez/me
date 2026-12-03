@@ -30,16 +30,16 @@ export default async function HomePage() {
     </div></section>
     <nav className="section-jumps site-container" aria-label="Explore this portfolio"><a href="#selected-work">01 / Selected work <ArrowRight size={16} /></a><a href="#recent-work">02 / Recent activity <ArrowRight size={16} /></a><a href="#contact">03 / Get in touch <ArrowRight size={16} /></a></nav>
     <section id="selected-work" className="section site-container" aria-labelledby="selected-title">
-      <div className="section-heading"><div><span className="eyebrow">01 / SELECTED PUBLIC WORK</span><h2 id="selected-title">From idea to implementation.</h2></div><Link className="text-link" href="/projects">Browse all public projects <ArrowRight size={17} /></Link></div>
+      <div className="section-heading"><div><span className="eyebrow">01 / SELECTED WORK</span><h2 id="selected-title">From idea to implementation.</h2></div><Link className="text-link" href="/projects">Browse all projects <ArrowRight size={17} /></Link></div>
       <p className="section-intro">A closer look at my work across mobile, web, and cloud delivery. Open a live demo or explore the implementation on GitHub.</p>
       <div className="selected-grid">{selected.map((app, i) => <article key={app.slug} className={`selected-card ${i === 0 ? "selected-card-lead" : ""}`}>
         <div className="card-topline"><span className="mono">{String(i + 1).padStart(2, "0")} / {app.category}</span><Code2 size={23} /></div>
         <h3><Link href={`/work/${app.slug}`}>{app.name}</Link></h3><p>{app.summary}</p>
         <div className="tech-tags">{app.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
-        <div className="selected-card-footer"><span className="badge">{app.url ? "Live web demo" : "Public source · no web demo"}</span><Link className="text-link" href={`/work/${app.slug}`}>View project <ArrowRight size={16} /></Link></div>
+        <div className="selected-card-footer"><span className="badge">{app.sourceVisibility === "private" ? "Live product · private source" : app.url ? "Live web demo" : "Public source · no web demo"}</span><Link className="text-link" href={`/work/${app.slug}`}>View project <ArrowRight size={16} /></Link></div>
       </article>)}</div>
       {!selected.length && <div className="empty-state"><h3>Explore my public work on GitHub.</h3><p>The project feed is temporarily unavailable. Please use my profile to browse the current public repositories.</p><ExternalLink href={person.github}>Open GitHub</ExternalLink></div>}
-      {demos.length > 0 && <div className="demo-bar"><div><span className="eyebrow">TRY IT IN YOUR BROWSER</span><p>Web demos · links checked {formatDate("2026-12-03")}</p></div><div className="actions">{demos.map(app => <ExternalLink key={app.slug} className="button" href={app.url!}>{app.name}</ExternalLink>)}</div></div>}
+      {demos.length > 0 && <div className="demo-bar"><div><span className="eyebrow">TRY IT IN YOUR BROWSER</span><p>Live websites · links checked {formatDate("2026-12-03")}</p></div><div className="actions">{demos.map(app => <ExternalLink key={app.slug} className="button" href={app.url!}>{app.name}</ExternalLink>)}</div></div>}
     </section>
     <RecentWork />
     <section className="about-band"><div className="site-container about-band-grid"><div><span className="eyebrow">03 / HOW I WORK</span><h2>The interface is<br />only the beginning.</h2><Link className="text-link" href="/about">Background & skills <ArrowRight size={17} /></Link></div><div className="about-facts"><div><h3>Build for the people using it.</h3><p>Clear navigation, readable interfaces, and interactions that work on small screens.</p></div><div><h3>Connect the whole system.</h3><p>Frontend, APIs, data, testing, and delivery—with maintainability in mind.</p></div><div><h3>Keep improving after launch.</h3><p>Practical iteration, tested changes, and deliberate releases.</p></div></div></div></section>

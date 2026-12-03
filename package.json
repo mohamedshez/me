@@ -9,15 +9,16 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
-    "security:check": "npm audit --omit=dev --audit-level=high",
-    "check": "npm run security:check && npm run typecheck && npm test",
+    "security:check": "npm audit --audit-level=low && npm audit --prefix tools/vercel --audit-level=low",
+    "check": "node scripts/check-node.mjs && npm run security:check && npm run typecheck && npm test",
     "prepare": "node scripts/build-version.mjs",
     "predev": "node scripts/build-version.mjs",
     "prebuild": "node scripts/build-version.mjs",
-    "pretypecheck": "node scripts/build-version.mjs"
+    "pretypecheck": "node scripts/build-version.mjs",
+    "prestart": "node scripts/check-node.mjs"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": "24.x"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
@@ -32,13 +33,12 @@
     "@fontsource/space-grotesk": "^5.2.10",
     "@playwright/test": "^1.58.2",
     "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^22.19.0",
+    "@types/node": "24.19.4",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
-    "vercel": "59.26.0"
+    "typescript": "^5.9.3"
   }
 }

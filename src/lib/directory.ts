@@ -8,6 +8,7 @@ export type DirectoryEntry = {
   href: string;
   website: string | null;
   source: string | null;
+  privateSource: boolean;
   language: string | null;
   recent: boolean;
   technologies: string[];
@@ -48,12 +49,13 @@ export function buildDirectory(repositories: readonly Repository[], applications
   const entries: DirectoryEntry[] = [];
   for (const app of applications) {
     const repo = app.repository ? byName.get(app.repository) : undefined;
-    if (!repo || repo.fork || repo.archived) continue;
-    linked.add(repo.name);
+    const privateSource = app.sourceVisibility === "private" && app.repository === null;
+    if (!privateSource && (!repo || repo.fork || repo.archived)) continue;
+    if (repo) linked.add(repo.name);
     entries.push(searchable({
       id: `app:${app.slug}`, name: app.name, description: app.summary,
       href: `/work/${app.slug}`, website: app.url, source: repo?.url ?? null,
-      language: repo.language, recent: isRecentlyUpdated(repo, now), technologies: app.technologies, fork: false,
+      privateSource, language: repo?.language ?? null, recent: repo ? isRecentlyUpdated(repo, now) : false, technologies: app.technologies, fork: false,
       archived: false, pushedAt: repo?.pushedAt ?? null, live: !!app.url, isNew: repo ? isNewRepository(repo, now) : false,
     }, repo?.topics ?? []));
   }
@@ -62,7 +64,7 @@ export function buildDirectory(repositories: readonly Repository[], applications
     entries.push(searchable({
       id: `repo:${repo.id}`, name: repo.name, description: repo.description || "Explore this project on GitHub.",
       href: `/projects/${repo.name}`, website: repo.homepage, source: repo.url,
-      language: repo.language, recent: isRecentlyUpdated(repo, now), technologies: repo.language ? [repo.language] : [], fork: repo.fork, archived: repo.archived,
+      privateSource: false, language: repo.language, recent: isRecentlyUpdated(repo, now), technologies: repo.language ? [repo.language] : [], fork: repo.fork, archived: repo.archived,
       pushedAt: repo.pushedAt, live: false, isNew: isNewRepository(repo, now),
     }, repo.topics));
   }

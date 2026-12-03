@@ -25,6 +25,7 @@ export type AppProject = {
   url: string | null;
   liveCheckedAt?: string;
   repository: string | null;
+  sourceVisibility?: "private";
   technologies: string[];
   responsibility: string;
   notes: string[];
