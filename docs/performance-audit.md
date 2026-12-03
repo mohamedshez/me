@@ -1,6 +1,6 @@
 # Big O audit · shez.app
 
-This implementation applies the supplied guide without treating every operation as constant time. `n` is the public repository count, `a` the approved live application count, `s` the total searchable text length, and `p` the visible page size (24).
+This implementation applies the supplied guide without treating every operation as constant time. `n` is the public repository count, `a` the curated public project count, `s` the total searchable text length, and `p` the visible page size (24).
 
 | Operation | Time | Additional space | Boundary |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Substring search is **not O(1)**: it scans relevant pre-normalized text. String 
 
 The directory intentionally uses O(n + s) client memory for interactive, cross-field search. Other pages do not pay that cost. If the inventory grows beyond the current ingestion guard of 20 pages × 100 repositories, add server-paginated search rather than raising the guard without a payload budget. The XML and human-readable sitemaps necessarily enumerate O(n) routes on the server.
 
-The recent-work selection accepts unsorted input and maintains a constant-size top-three list. Detail metadata and content share a request-scoped Map rather than independently scanning the list. The fixed four-item application configuration and short URL breadcrumb segments do not need extra indexes.
+The recent-work selection accepts unsorted input and maintains a constant-size top-three list. Detail metadata and content share a request-scoped Map rather than independently scanning the list. Curated project visibility uses an O(n) Set plus an O(a) filter, with O(n) auxiliary space. The small application configuration and short URL breadcrumb segments do not need extra indexes.
 
 ## Deployment metadata
 

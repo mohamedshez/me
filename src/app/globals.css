@@ -117,8 +117,8 @@
   .featured-identity { @apply flex flex-col p-[28px] text-[#f0f5ff] bg-deep min-h-[430px]; background-image: linear-gradient(#ffffff12 1px,transparent 1px), linear-gradient(90deg,#ffffff12 1px,transparent 1px); background-size: 36px 36px; }
   .feature-meta { @apply flex justify-between gap-[10px]; font: .875rem/1.6 var(--font-mono),monospace; }
   .feature-meta>span:last-child { @apply text-[#bceacf]; }
-  .kash-word { @apply text-[clamp(4rem,_7vw,_6.8rem)] leading-[1.1] tracking-[-.065em] py-[45px] my-auto; }
-  .kash-word>span { @apply text-[#a0bfff]; }
+  .feature-word { @apply text-[clamp(4rem,_7vw,_6.8rem)] leading-[1.1] tracking-[-.065em] py-[45px] my-auto; }
+  .feature-word>span { @apply text-[#a0bfff]; }
   .feature-baseline { @apply flex items-center justify-between gap-[15px] pt-[20px] border-t border-[#ffffff55]; font: .875rem/1.5 var(--font-mono),monospace; }
   .featured-copy { @apply p-[32px]; }
   .featured-copy .eyebrow { @apply text-[.875rem]; }
@@ -359,7 +359,7 @@
 
       @apply grid-cols-1; } .featured-identity {
 
-      @apply min-h-[275px]; } .kash-word {
+      @apply min-h-[275px]; } .feature-word {
 
       @apply text-[5.5rem] py-[25px]; }
     .feature-meta,.feature-baseline {
@@ -469,7 +469,7 @@
   .hero-copy, .hero-aside, .featured-identity, .featured-copy, .footer-inner>div,
   .github-profile>div, .environment-grid article { @apply min-w-0; }
   .hero-copy h1, .page-content>h1, .contact-section h2,
-  .channel-card strong, .github-profile strong, .kash-word { overflow-wrap: anywhere; }
+  .channel-card strong, .github-profile strong, .feature-word { overflow-wrap: anywhere; }
   .nameplate strong, .drawing-caption, .feature-meta, .feature-baseline,
   .domain-strip a, .environment-grid a { overflow-wrap: anywhere; }
   .footer-inner nav { @apply leading-[1.6] max-w-full; }
@@ -482,5 +482,47 @@
     .drawing { @apply max-w-[26rem] w-full; }
     .primary-nav { @apply justify-start; }
     .github-profile { @apply flex-wrap; }
+  }
+}
+
+/* Recruiter overview: strong headings, short reading widths, and distinct project actions. */
+@layer components {
+  .hero-grid { @apply gap-16; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); }
+  .hero-copy h1 { @apply text-[clamp(4.5rem,7vw,6.25rem)]; }
+  .hero-aside { @apply pt-6; }
+  .drawing { @apply max-w-[380px] ml-auto; }
+  .hero-contact { @apply mt-7 text-right; }
+  .hero-contact a { @apply inline-flex gap-2 items-center text-blue text-base; }
+  .section-jumps { @apply flex flex-wrap gap-x-10 gap-y-3 py-5 border-b border-line; }
+  .section-jumps a { @apply inline-flex items-center gap-4 py-2 text-sm font-code; }
+  .section-intro { @apply max-w-[760px] text-lg leading-relaxed mb-8; }
+  .selected-grid { @apply grid grid-cols-2 gap-6; }
+  .selected-card { @apply flex flex-col min-w-0 border border-line bg-surface p-8; }
+  .selected-card h3 { @apply text-[2rem] mb-4; }
+  .selected-card>p { @apply text-base leading-[1.8] max-w-[55ch]; }
+  .selected-card .tech-tags { @apply mt-6 mb-8; }
+  .selected-card-footer { @apply flex items-center flex-wrap justify-between gap-4 mt-auto pt-5 border-t border-line; }
+  .selected-card-footer .badge { @apply bg-transparent border-0 p-0 text-sm; }
+  .selected-card-lead { @apply border-blue bg-tint; }
+  .demo-bar { @apply mt-8 border-y border-line py-6 flex flex-wrap justify-between gap-5 items-center; }
+  .demo-bar p { @apply text-sm mt-2; }
+  .demo-bar .actions { @apply mt-0 gap-3; }
+  .recent-section { @apply border-y border-line bg-surface; }
+  .recent-section .project-card { @apply bg-paper; }
+  .link-check-note { @apply mt-8 text-sm; }
+  .project-next { @apply mt-12 pt-6 border-t border-line flex flex-wrap gap-8; }
+  .directory-content>p { @apply max-w-[72ch] leading-[1.8]; }
+  .directory-meta { @apply flex-wrap; }
+  .directory-links a { @apply min-h-11 items-center; }
+  @media(max-width: 760px) {
+    .hero-grid, .selected-grid { @apply grid-cols-1; }
+    .hero-grid { @apply gap-8; }
+    .hero-aside { @apply block; }
+    .drawing { @apply mx-0 max-w-[300px]; }
+    .hero-contact { @apply text-left; }
+    .selected-card { @apply p-6; }
+    .selected-card h3 { @apply text-[1.75rem]; }
+    .section-intro { @apply text-base; }
+    .section-jumps { @apply gap-x-6; }
   }
 }

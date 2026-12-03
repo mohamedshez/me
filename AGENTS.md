@@ -12,3 +12,5 @@
 - Batch small changes into deliberate production releases. Main pushes and PRs run checks only; release only via explicit workflow_dispatch on main. Keep Vercel Git auto-deploy disabled, preserve the rolling 24-hour 99-deployment budget guard, and tag each tested production artifact. Daily content refresh must not create deployments.
 
 - Production versions use clean `vMAJOR.MINOR.PATCH` tags. Preserve `scripts/release-version.mjs` allocation before building and atomic create-only tagging after tests. Never reuse, overwrite or delete a release tag. Package version is a minimum; deployment allocation automatically advances beyond all used versions.
+
+- Curated project details must pass the current public repository visibility gate before rendering or serialization. Do not expose private-source projects, admin environments, or snapshots older than 24 hours. Keep the project catalog server-side and the public CV free of private project details.

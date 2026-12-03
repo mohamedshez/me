@@ -1,13 +1,15 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
-import { CACHE_SECONDS, GITHUB_OWNER, normalizeRepositories } from "./repositories";
+import { CACHE_SECONDS, GITHUB_OWNER, normalizeRepositories, isFreshFeed } from "./repositories";
 import { indexRepositories } from "./directory";
 import { AVATAR_URL, FALLBACK_PORTRAIT, portraitFromResponse } from "./portrait";
 import type { Portrait } from "./portrait";
+import { applications } from "@/content/projects";
+import { publicApplications } from "./public-projects";
 import type { ProjectFeed } from "./types";
 
-export const PROJECT_CACHE_TAG = "public-projects-v1";
+export const PROJECT_CACHE_TAG = "public-projects-v2";
 export const PORTRAIT_CACHE_TAG = "github-portrait-v1";
 
 // HEAD only, at most once per 24 hours. A failed refresh keeps the last cached result.
@@ -30,7 +32,7 @@ const loadRepositories = unstable_cache(async (): Promise<ProjectFeed> => {
     Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
     "User-Agent": "shez-personal-portfolio",
   };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  // Intentionally unauthenticated: this endpoint may only see public owner repositories.
   const all: unknown[] = [];
   for (let page = 1; page <= 20; page++) {
     const response = await fetch(`https://api.github.com/users/${GITHUB_OWNER}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page=${page}`, {
@@ -46,9 +48,13 @@ const loadRepositories = unstable_cache(async (): Promise<ProjectFeed> => {
 }, [PROJECT_CACHE_TAG, GITHUB_OWNER], { revalidate: CACHE_SECONDS, tags: [PROJECT_CACHE_TAG] });
 
 export const getProjectFeed = cache(async (): Promise<ProjectFeed> => {
-  try { return await loadRepositories(); }
+  try {
+    const feed = await loadRepositories();
+    if (!isFreshFeed(feed.fetchedAt)) throw new Error("Public feed expired");
+    return feed;
+  }
   catch {
-    // No invented snapshot or private API fallback. Approved live apps stay usable.
+    // No stale inventory, static project fallback, or private API fallback.
     return { repositories: [], fetchedAt: null, status: "unavailable" };
   }
 });
@@ -57,4 +63,9 @@ export const getProjectFeed = cache(async (): Promise<ProjectFeed> => {
 export const getRepositoryIndex = cache(async () => {
   const feed = await getProjectFeed();
   return { status: feed.status, byName: indexRepositories(feed.repositories) };
+});
+
+export const getPublicPortfolio = cache(async () => {
+  const feed = await getProjectFeed();
+  return { ...feed, applications: publicApplications(feed.repositories, applications), byName: indexRepositories(feed.repositories) };
 });

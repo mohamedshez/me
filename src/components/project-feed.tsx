@@ -1,5 +1,5 @@
 import type { ProjectFeed } from "@/lib/types";
-
-export function FeedStatus({ status }: { status: ProjectFeed["status"] }) {
-  return <span className="feed-status" role="status">{status === "available" ? "GitHub connected · updated daily" : "GitHub updates are temporarily unavailable. Live app links remain available."}</span>;
+import { formatDate } from "@/lib/format";
+export function FeedStatus({ status, fetchedAt }: { status: ProjectFeed["status"]; fetchedAt?: string | null }) {
+  return <span className="feed-status" role="status">{status === "available" ? `Public GitHub · refreshed ${formatDate(fetchedAt ?? null)} · daily sync` : "Public GitHub feed temporarily unavailable."}</span>;
 }

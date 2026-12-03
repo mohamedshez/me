@@ -32,7 +32,7 @@ export function Shell({ children, buildVersion }: { children: React.ReactNode; b
         <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Overview</Link>
         <Link href="/projects" aria-current={pathname.startsWith("/projects") || pathname.startsWith("/work") ? "page" : undefined}>Projects</Link>
         <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About</Link>
-        <a href={person.youtube} target="_blank" rel="noopener noreferrer">YouTube <ArrowUpRight size={14} /></a><a href={person.stackoverflow} target="_blank" rel="noopener noreferrer">Stack Overflow <ArrowUpRight size={14} /></a>
+        <a href="/#contact">Contact</a>
       </nav>
       <div className="header-actions"><button className="icon-button" onClick={toggleTheme} aria-label="Toggle colour theme"><Sun className="theme-sun" /><Moon className="theme-moon" /></button><a href={person.github} className="github-link" target="_blank" rel="noopener noreferrer"><Github size={19} /><span>GitHub</span><ArrowUpRight size={14} /></a></div>
     </div></header>
