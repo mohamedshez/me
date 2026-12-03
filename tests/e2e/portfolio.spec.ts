@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs/promises";
+import { assertSupportedNode } from "../../src/lib/node-policy.mjs";
 
 test("portfolio routes render cleanly without excluded content", async ({ page, request }, info) => {
   const errors: string[] = [];
@@ -23,6 +24,7 @@ test("portfolio routes render cleanly without excluded content", async ({ page, 
   const versionResponse = await request.get("/api/version");
   expect(versionResponse.status()).toBe(200);
   const build = await versionResponse.json();
+  expect(() => assertSupportedNode(build.nodeVersion)).not.toThrow();
   await expect(page.getByTestId("build-version")).toContainText(build.version);
   if (build.tagUrl) await expect(page.getByTestId("build-version").getByRole("link")).toHaveAttribute("href", build.tagUrl);
   expect(await page.content()).not.toContain('searchText');
@@ -45,8 +47,8 @@ test("navigation, technology search, source-only projects and theme work", async
   await expect(page.getByRole("link", { name: "MotoPack", exact: true })).toBeVisible();
   await expect(page.locator('.directory-row a[href="https://www.shez.app"]')).toHaveCount(0);
   await search.fill("");
-  await page.getByRole("button", { name: "Live demos", exact: true }).click();
-  await expect(page.locator(".directory-row")).toHaveCount(4);
+  await page.getByRole("button", { name: "Live websites", exact: true }).click();
+  await expect(page.locator(".directory-row")).toHaveCount(5);
   await page.getByRole("button", { name: "Updated in 60 days", exact: true }).click();
   await expect(page.getByRole("link", { name: "MotoPack", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "MotoPack", exact: true }).click();
@@ -83,7 +85,7 @@ test("recruiters can see the portrait, broader skills, live portfolio and downlo
     await expect(page.locator(".skills-section").getByText(skill, { exact: true })).toBeVisible();
   }
   await page.goto("/projects");
-  await page.getByRole("button", { name: "Live demos", exact: true }).click();
+  await page.getByRole("button", { name: "Live websites", exact: true }).click();
   await expect(page.locator('.directory-row a[href="/work/shez-portfolio"]').first()).toBeVisible();
   await expect(page.locator('.directory-row a[href="/projects/me"]')).toHaveCount(0);
   await page.goto("/work/shez-portfolio");
@@ -136,4 +138,29 @@ test("removed private project routes disclose no project details", async ({ page
   expect(await page.locator("main").innerText()).not.toMatch(/unlisted-project|private source/i);
   const sitemap = await request.get("/sitemap.xml");
   expect(await sitemap.text()).not.toMatch(/unlisted-project/i);
+});
+
+
+test("approved private-source product has a public summary without repository or admin links", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".selected-card").first()).toContainText("KASH.lv");
+  await page.goto("/work/kash-lv");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("KASH.lv");
+  await expect(page.getByRole("link", { name: "Visit live website" })).toHaveAttribute("href", "https://kash.lv");
+  const main = page.locator("main");
+  await expect(main).toContainText("Private");
+  await expect(main.locator('a[href*="github.com"], a[href*="admin."], a[href*="dev."]')).toHaveCount(0);
+  await expect(main).not.toContainText("LAST PUBLIC PUSH");
+});
+
+
+test("confidential project listings contain names and labels only", async ({ page }) => {
+  await page.goto("/projects");
+  const entries = page.locator(".confidential-project");
+  await expect(entries).toHaveCount(7);
+  await expect(entries.locator("a, button, img, time")).toHaveCount(0);
+  for (const entry of await entries.all()) {
+    await expect(entry.locator("h3")).toBeVisible();
+    await expect(entry.locator("p")).toHaveText("Private · Confidential");
+  }
 });

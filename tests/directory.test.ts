@@ -110,3 +110,15 @@ test("recent and live filters distinguish code activity from deployed demos", ()
   assert.equal(filterDirectory(entries, "live", "").length, 0);
   assert.equal(filterDirectory(entries, "all", "Jetpack Compose").length, 1);
 });
+
+
+test("an explicitly approved private-source summary exposes no repository or private activity", () => {
+  const entries = buildDirectory([], [{ ...live, repository: null, sourceVisibility: "private" }]);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].source, null);
+  assert.equal(entries[0].privateSource, true);
+  assert.equal(entries[0].pushedAt, null);
+  assert.equal(entries[0].recent, false);
+  assert.equal(filterDirectory(entries, "source", "").length, 0);
+  assert.equal(filterDirectory(entries, "live", "").length, 1);
+});

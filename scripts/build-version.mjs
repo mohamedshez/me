@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
+import { assertSupportedNode } from "../src/lib/node-policy.mjs";
 
 /**
  * O(1) time/space: fixed metadata, no repository inventory or network access.
@@ -37,6 +38,7 @@ export function createBuildInfo(packageVersion, env = process.env, now = new Dat
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  assertSupportedNode();
   const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
   let commit = null;
   try { commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* A downloaded source archive may not have Git metadata. */ }

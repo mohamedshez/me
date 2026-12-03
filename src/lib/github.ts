@@ -5,11 +5,12 @@ import { CACHE_SECONDS, GITHUB_OWNER, normalizeRepositories, isFreshFeed } from 
 import { indexRepositories } from "./directory";
 import { AVATAR_URL, FALLBACK_PORTRAIT, portraitFromResponse } from "./portrait";
 import type { Portrait } from "./portrait";
-import { applications } from "@/content/projects";
+import { applications, approvedPrivateProjects } from "@/content/projects";
 import { publicApplications } from "./public-projects";
+import { isAllowedProjectName } from "./project-exclusions";
 import type { ProjectFeed } from "./types";
 
-export const PROJECT_CACHE_TAG = "public-projects-v2";
+export const PROJECT_CACHE_TAG = "public-projects-v3";
 export const PORTRAIT_CACHE_TAG = "github-portrait-v1";
 
 // HEAD only, at most once per 24 hours. A failed refresh keeps the last cached result.
@@ -41,7 +42,7 @@ const loadRepositories = unstable_cache(async (): Promise<ProjectFeed> => {
     if (!response.ok) throw new Error(`Public repository request failed (${response.status})`);
     const data: unknown = await response.json();
     if (!Array.isArray(data)) throw new Error("Invalid public repository response");
-    all.push(...data);
+    all.push(...data.filter(item => item && typeof item.name === "string" && isAllowedProjectName(item.name)));
     if (data.length < 100) return { repositories: normalizeRepositories(all), fetchedAt: new Date().toISOString(), status: "available" };
   }
   throw new Error("Repository pagination limit exceeded");
@@ -67,5 +68,5 @@ export const getRepositoryIndex = cache(async () => {
 
 export const getPublicPortfolio = cache(async () => {
   const feed = await getProjectFeed();
-  return { ...feed, applications: publicApplications(feed.repositories, applications), byName: indexRepositories(feed.repositories) };
+  return { ...feed, applications: [...approvedPrivateProjects, ...publicApplications(feed.repositories, applications)], byName: indexRepositories(feed.repositories) };
 });

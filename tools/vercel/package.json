@@ -1,0 +1,11 @@
+{
+  "name": "shez-portfolio-deploy-tools",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "devDependencies": {
+    "@vercel/vc-native-linux-x64": "68.5.0"
+  }
+}

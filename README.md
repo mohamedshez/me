@@ -5,6 +5,7 @@ Personal engineering portfolio built with **Next.js 16, React 19, TypeScript, Ta
 ## Run locally
 
 ```sh
+nvm use
 npm ci
 npm run dev
 ```
@@ -12,6 +13,7 @@ npm run dev
 Production verification:
 
 ```sh
+npm ci --prefix tools/vercel --ignore-scripts # Ubuntu x64 deployment tooling
 npm run check
 npm run build
 npx playwright install chromium
@@ -24,21 +26,22 @@ npm run test:e2e
 - Next.js Data Cache retains the normalized feed for **24 hours**. After it expires, the next request triggers revalidation. This is request-driven daily refresh, not a midnight job; an idle website makes no scheduled GitHub requests.
 - A visible tab left open refreshes its server-rendered content once every 24 hours. There is no five-minute polling or refresh-on-focus.
 - The homepage highlights the three most recently pushed non-fork, non-archived repositories within the last 180 days, excluding this portfolio repository. Dates are repository push dates, not claims about authorship or contributions.
-- Selected public projects receive curated summaries, technologies, and checked demo links. Every curated project must also exist in the current public repository feed; missing, hidden, archived, or forked entries are omitted.
+- Selected public projects receive curated summaries, technologies, and checked demo links. Public-source curated projects must also exist in the current public repository feed; missing, hidden, archived, or forked entries are omitted. KASH.lv is an explicitly approved private-source product summary with a public website link. Other approved private projects appear as names plus “Private · Confidential” only, with no links, details, activity, or detail routes.
 - Add the `portfolio-hide` GitHub topic to a public repository to omit it on the next daily refresh.
 - An upstream fork is labelled as a fork; its upstream homepage is not promoted as a personally owned live application.
-- A public snapshot is usable for up to 24 hours. An expired or unavailable snapshot shows an honest unavailable state and omits project details, including curated routes. Visibility changes can take up to 24 hours to propagate; refresh does not claim instantaneous removal.
+- A public snapshot is usable for up to 24 hours. An expired or unavailable snapshot shows an honest unavailable state and omits public-feed project details, including their curated routes; independently approved private-source summaries do not depend on that feed. Visibility changes can take up to 24 hours to propagate; refresh does not claim instantaneous removal.
 
 ### Personal-only content policy
 
 The site describes Mohamed and his own work only. It does not ingest GitHub company, biography, organisation membership, LinkedIn content, employment history, or repository README text. Only owner-matched, explicitly public repository metadata is accepted. A server-side exclusion policy blocks restricted affiliations from names, descriptions, topics, languages, and destination links before rendering or API serialization. Private repositories are never queried or listed automatically.
 
-Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Private projects and their environment links must not appear in either file or the public CV. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
+Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Only owner-approved private project names may appear in `src/content/private-projects.ts`. KASH.lv has a separately approved summary in `approvedPrivateProjects`; private source links, client details, admin/development URLs, and repository activity remain excluded. Explicit third-party exclusions are applied server-side using name fingerprints, so their names are not published in source. The public CV contains no private project details. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
 
 ## Live applications
 
 | Application | Live address | Public source |
 | --- | --- | --- |
+| KASH.lv (private source) | https://kash.lv | Not published |
 | OSINT | https://osint.shez.app | https://github.com/mohamedshez/worldosview |
 | WorldviewOS | https://worldviewos.shez.app | https://github.com/mohamedshez/worldview-ui |
 | shez.app | https://www.shez.app | https://github.com/mohamedshez/me |
@@ -48,7 +51,7 @@ MotoPack and the AI Studio starter are source-only projects, with no verified br
 
 ## Deploy on Vercel
 
-1. Use the existing Vercel project named `shez-portfolio` for `mohamedshez/me` in the `shez-apps` team. Do not reuse another application’s project. Select Next.js, repository root, and Node.js 22. The workflow verifies the destination project name before building or deploying.
+1. Use the existing Vercel project named `shez-portfolio` for `mohamedshez/me` in the `shez-apps` team. Do not reuse another application’s project. Select Next.js, repository root, and Node.js 24.x. The workflow verifies the destination project name before building or deploying.
 2. In GitHub **Settings → Secrets and variables → Actions**, add three repository secrets:
    - `VERCEL_TOKEN`: a Vercel deployment token scoped to the correct team.
    - `VERCEL_ORG_ID`: the Vercel team ID from the project's settings.
@@ -62,12 +65,12 @@ MotoPack and the AI Studio starter are source-only projects, with no verified br
 ## Versioning and CI/CD
 
 - Every tested production artifact gets a clean semantic tag such as `v1.0.1`. Before building, CI reads all GitHub tags and selects the next unused patch version, using `package.json` as the minimum version. Older build-suffix tags remain unchanged as historical records.
-- The build generates `src/generated/build-info.json`; it is ignored by Git. The footer shows the exact version and links to its tagged source on GitHub. `/api/version` exposes only version, commit, build time, and tag URL.
+- The build generates `src/generated/build-info.json`; it is ignored by Git. The footer shows the exact version and links to its tagged source on GitHub. `/api/version` exposes only version, commit, build time, tag URL, and the actual Node runtime version.
 - Tags are created **after tests pass and before deployment**, so failed tests never produce a release tag. A deployment failure may leave a valid tested-build tag; the tag alone does not claim the build went live. If a run already created its tag, a retry allocates the next unused patch version. GitHub atomically rejects duplicate tag creation; old tags are never overwritten. A failure before tagging may reuse the unclaimed version.
 - `package.json` sets the minimum release version and can request a major/minor/patch bump. CI automatically advances the patch for every subsequent deployment, even for the same commit, without version-bump commit loops. The full commit remains available in `/api/version`, and the footer links to its exact release tag.
-- Pull requests and pushes to `main` run the shortest safe check path: a high-severity audit of runtime dependencies, type checks, algorithm/content/version tests, and a production-mode Next.js build. They use a `check` version and cannot create deployment tags or deploy. Browser smoke tests run in the release job against the exact Vercel production artifact. Local `npm run build` uses a `local` version and performs no GitHub writes.
+- Pull requests and pushes to `main` run the shortest safe check path: an audit of all website and deployment-tool npm dependencies, including development dependencies, type checks, algorithm/content/version tests, and a production-mode Next.js build. They use a `check` version and cannot create deployment tags or deploy. Browser smoke tests run in the release job against the exact Vercel production artifact. Local `npm run build` uses a `local` version and performs no GitHub writes.
 - CI caches npm's lockfile-keyed package data, the Next.js build cache, and the Playwright browser cache. A cache miss remains safe and repeatable; caches only reduce downloads and rebuild work.
-- Pushes to `main` run checks only. Manual runs default to checks only. Only an explicit release run on `main` can deploy production; small fixes and features accumulate between releases. The Vercel CLI is pinned in the lockfile. The temporary GitHub Actions token gets `contents: write` only in the production job for tag creation.
+- Pushes to `main` run checks only. Manual runs default to checks only. Only an explicit release run on `main` can deploy production; small fixes and features accumulate between releases. The official native Vercel CLI for the Ubuntu x64 runner is pinned and integrity-locked separately in `tools/vercel`. The website dependency tree does not include the unused cross-platform JavaScript CLI fallback. The temporary GitHub Actions token gets `contents: write` only in the production job for tag creation.
 - Production jobs are serialized. Automatic Git preview and production deployments remain disabled. Daily GitHub feed refresh uses the running application cache and creates **no deployments**.
 - A budget guard checks all visible deployments in the Vercel team over the preceding **24 hours**, including failed and preview deployments, before building and immediately before tagging/deploying. It blocks at **99 existing deployments**, allowing at most the 99th through this workflow. API errors, missing credentials, malformed responses, and incomplete pagination stop the release. The token must have team-wide deployment visibility. This is a portfolio safeguard, not an account-wide lock: deployments made concurrently outside this workflow or deleted history cannot be controlled here. Keep routine releases far below this ceiling.
 - To roll back, promote a previous known-good deployment in Vercel; its footer retains the matching build tag without rebuilding it.
@@ -97,3 +100,13 @@ GitHub: https://github.com/mohamedshez · YouTube: https://www.youtube.com/@Shaz
 ## Public profile and CV
 
 The homepage portrait follows the owner's public GitHub avatar automatically. The server checks the avatar's headers once every 24 hours and adds its ETag to the image URL, so a changed photo appears within a day without a deployment or a file change; no GitHub profile fields are read. `public/images/mohamed-shez-enhanced.png` is shown only if GitHub is unreachable and no earlier check is cached. Approved CV skills, education, courses, and interests are curated in `src/content/portfolio.ts` rather than automatically ingesting employment profiles. The homepage, About page, and contact section link to `public/cv/Mohamed-Shez-CV.pdf`, a public skills-and-projects CV prepared from the supplied CVs. Professional work history is intentionally omitted from the public edition; recruiters and companies can contact Mohamed directly for a tailored overview of relevant experience. The original CVs are not published: the public edition preserves the personal-only content policy. Update the curated content and public PDF together when skills or education change.
+
+## Node and build security
+
+- `.nvmrc` pins CI and local development to Node.js 24.23.0. The engine range and startup/build checks permit only stable Node 24 releases from the 24.22.3 security baseline onward. Earlier versions and other majors fail closed.
+- Official security baseline: https://nodejs.org/en/blog/release/v24.22.3/; pinned release: https://nodejs.org/en/blog/release/v24.23.0/.
+- Vercel controls minor/patch runtime updates. The release workflow verifies the dedicated target, aligns its setting to `24.x`, and checks the actual live runtime via `/api/version` after deployment. It cannot pin an exact Vercel-managed patch: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions.
+- GitHub checkout, setup-node, cache, and github-script use verified Node-24-native releases pinned by full commit SHA.
+- `npm run security:check` audits both complete lockfiles at the low-severity threshold. No development/optional dependency categories are hidden from audit. Native CLI dependencies are vendor-managed and are not inspected by npm’s JavaScript dependency audit.
+- The prebuilt workflow runs outside Vercel. A CLI notice about unavailable Vercel system environment variables is expected; GitHub build identity is supplied explicitly. Do not suppress it by pretending the runner is Vercel.
+- Private name-only entries are an owner-approved snapshot, not an automatic import from private repositories. Public repository metadata continues its daily refresh.
