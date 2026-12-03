@@ -154,13 +154,22 @@ test("approved private-source product has a public summary without repository or
 });
 
 
-test("confidential project listings contain names and labels only", async ({ page }) => {
+test("confidential project listings show only approved copy and no links", async ({ page }) => {
   await page.goto("/projects");
   const entries = page.locator(".confidential-project");
   await expect(entries).toHaveCount(7);
   await expect(entries.locator("a, button, img, time")).toHaveCount(0);
+  await expect(entries.getByRole("heading", { name: "Chrono-Syndicate: Ouroboros", exact: true })).toBeVisible();
   for (const entry of await entries.all()) {
     await expect(entry.locator("h3")).toBeVisible();
-    await expect(entry.locator("p")).toHaveText("Private · Confidential");
+    await expect(entry.getByText("Private · Confidential", { exact: true })).toBeVisible();
+    if (await entry.getByRole("heading", { name: "Chrono-Syndicate: Ouroboros", exact: true }).count()) {
+      await expect(entry.locator("p")).toHaveText([
+        "Concept-stage PC game exploring time travel across multiple eras, with a focus on storytelling, world-building and concept art.",
+        "Private · Confidential",
+      ]);
+    } else {
+      await expect(entry.locator("p")).toHaveText("Private · Confidential");
+    }
   }
 });

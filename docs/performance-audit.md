@@ -32,4 +32,4 @@ Build identity generation, footer rendering, and `/api/version` use fixed-size m
 
 No latency claim is inferred from Big O alone; these are algorithmic bounds, not a substitute for measuring production traffic.
 
-Approved private name-only entries render on the server: O(k + s) time/space for k approved names and s total name characters, with no client payload of private repository metadata. Exclusion hashing takes O(s) time across the names; the fixed-size exclusion set has O(1) storage. Node version checks use O(1) time/space for fixed-size runtime metadata. Both checks stay server-side.
+Approved private entries render on the server: O(k + s) time/space for k approved entries and s total approved copy characters, with no client payload of private repository metadata. Exclusion hashing takes O(s) time across the names; the fixed-size exclusion set has O(1) storage. Node version checks use O(1) time/space for fixed-size runtime metadata. Both checks stay server-side.
