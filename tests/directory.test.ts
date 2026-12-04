@@ -140,3 +140,20 @@ test("the combined directory counts and searches approved private copy without e
   assert.ok(!JSON.stringify(privateEntries).includes("never-export"));
   assert.ok(!JSON.stringify(privateEntries).includes("private.invalid"));
 });
+
+test("the refreshed private catalog exposes names only except the approved game summary", async () => {
+  const { confidentialProjects } = await import("../src/content/private-projects");
+  const { isAllowedProjectName } = await import("../src/lib/project-exclusions");
+  const names = new Set(confidentialProjects.map(project => project.name));
+  assert.equal(names.size, confidentialProjects.length);
+  for (const name of ["citewise", "designmint", "fluentalk", "foresight", "hearthside", "innerlog", "kinkeep", "pocketplot"]) {
+    assert.ok(names.has(name), `${name} must appear in the approved directory`);
+  }
+  for (const project of confidentialProjects) {
+    assert.ok(isAllowedProjectName(project.name));
+    assert.deepEqual(Object.keys(project).sort(), project.name === "Chrono-Syndicate: Ouroboros" ? ["name", "summary"] : ["name"]);
+  }
+  const entries = buildConfidentialDirectory(confidentialProjects);
+  assert.ok(entries.every(entry => entry.source === null && entry.href === null && entry.website === null && entry.pushedAt === null && !entry.recent));
+  assert.equal(filterDirectory(entries, "private", "").length, names.size);
+});

@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs/promises";
 import { assertSupportedNode } from "../../src/lib/node-policy.mjs";
+import { confidentialProjects } from "../../src/content/private-projects";
+import { approvedPrivateProjects } from "../../src/content/projects";
 
 test("portfolio routes render cleanly without excluded content", async ({ page, request }, info) => {
   const errors: string[] = [];
@@ -158,7 +160,7 @@ test("confidential project listings show only approved copy and no links", async
   await page.goto("/projects");
   await page.getByRole("button", { name: "Private projects", exact: true }).click();
   const entries = page.locator(".confidential-project");
-  await expect(entries).toHaveCount(7);
+  await expect(entries).toHaveCount(confidentialProjects.length);
   await expect(entries.locator("a, button, img, time")).toHaveCount(0);
   await expect(entries.getByRole("heading", { name: "Chrono-Syndicate: Ouroboros", exact: true })).toBeVisible();
   for (const entry of await entries.all()) {
@@ -177,7 +179,8 @@ test("confidential project listings show only approved copy and no links", async
 
 test("all approved projects share the total, search and pagination", async ({ page, request }) => {
   const feed = await (await request.get("/api/projects")).json();
-  const total = feed.repositories.length + 8;
+  const privateCount = confidentialProjects.length + approvedPrivateProjects.length;
+  const total = feed.repositories.length + privateCount;
   await page.goto("/projects");
   await expect(page.locator(".directory-summary")).toContainText(total + " projects");
   await expect(page.locator(".directory-row")).toHaveCount(Math.min(total, 24));
@@ -193,7 +196,14 @@ test("all approved projects share the total, search and pagination", async ({ pa
   await expect(page.locator(".directory-row a")).toHaveCount(0);
   await search.fill("");
   await page.getByRole("button", { name: "Private projects", exact: true }).click();
-  await expect(page.locator(".directory-summary")).toContainText("8 projects");
+  await expect(page.locator(".directory-summary")).toContainText(`${privateCount} projects`);
+  // Every approved private name must be reachable, not merely counted.
+  for (const project of confidentialProjects) {
+    await search.fill(project.name);
+    await expect(page.locator(".directory-row")).toHaveCount(1);
+    await expect(page.locator(".directory-row").getByRole("heading")).toHaveText(project.name);
+    await expect(page.locator(".directory-row a, .directory-row img, .directory-row time")).toHaveCount(0);
+  }
 });
 
 test("project galleries load, reflow and open full-size images", async ({ page, request }, info) => {
