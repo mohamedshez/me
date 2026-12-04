@@ -5,10 +5,11 @@ export type DirectoryEntry = {
   id: string;
   name: string;
   description: string;
-  href: string;
+  href: string | null;
   website: string | null;
   source: string | null;
   privateSource: boolean;
+  confidential: boolean;
   language: string | null;
   recent: boolean;
   technologies: string[];
@@ -19,7 +20,7 @@ export type DirectoryEntry = {
   isNew: boolean;
   searchText: string;
 };
-export type DirectoryFilter = "all" | "live" | "recent" | "source" | "forks" | "archived";
+export type DirectoryFilter = "all" | "live" | "recent" | "source" | "private" | "forks" | "archived";
 export const DIRECTORY_PAGE_SIZE = 24;
 
 // Only the requested page allocates a slice, capped at 24 references.
@@ -55,7 +56,7 @@ export function buildDirectory(repositories: readonly Repository[], applications
     entries.push(searchable({
       id: `app:${app.slug}`, name: app.name, description: app.summary,
       href: `/work/${app.slug}`, website: app.url, source: repo?.url ?? null,
-      privateSource, language: repo?.language ?? null, recent: repo ? isRecentlyUpdated(repo, now) : false, technologies: app.technologies, fork: false,
+      privateSource, confidential: false, language: repo?.language ?? null, recent: repo ? isRecentlyUpdated(repo, now) : false, technologies: app.technologies, fork: false,
       archived: false, pushedAt: repo?.pushedAt ?? null, live: !!app.url, isNew: repo ? isNewRepository(repo, now) : false,
     }, repo?.topics ?? []));
   }
@@ -64,11 +65,22 @@ export function buildDirectory(repositories: readonly Repository[], applications
     entries.push(searchable({
       id: `repo:${repo.id}`, name: repo.name, description: repo.description || "Explore this project on GitHub.",
       href: `/projects/${repo.name}`, website: repo.homepage, source: repo.url,
-      privateSource: false, language: repo.language, recent: isRecentlyUpdated(repo, now), technologies: repo.language ? [repo.language] : [], fork: repo.fork, archived: repo.archived,
+      privateSource: false, confidential: false, language: repo.language, recent: isRecentlyUpdated(repo, now), technologies: repo.language ? [repo.language] : [], fork: repo.fork, archived: repo.archived,
       pushedAt: repo.pushedAt, live: false, isNew: isNewRepository(repo, now),
     }, repo.topics));
   }
   return entries;
+}
+
+// Only explicitly approved public copy enters the client directory, never private API records.
+// O(k + s) time/space for k entries and s approved text characters.
+export function buildConfidentialDirectory(projects: readonly { name: string; summary?: string }[]): DirectoryEntry[] {
+  return projects.map(project => searchable({
+    id: `confidential:${project.name}`, name: project.name, description: project.summary ?? "",
+    href: null, website: null, source: null, privateSource: true, confidential: true,
+    language: null, recent: false, technologies: [], fork: false, archived: false,
+    pushedAt: null, live: false, isNew: false,
+  }, []));
 }
 
 // Substring matching requires scanning text. A Map cannot make it O(1).
@@ -78,7 +90,7 @@ export function filterDirectory(entries: readonly DirectoryEntry[], filter: Dire
   if (filter === "all" && !term) return entries;
   return entries.filter(entry => {
     const category = filter === "all" || (filter === "live" && entry.live) ||
-      (filter === "recent" && entry.recent) || (filter === "source" && entry.source !== null) || (filter === "forks" && entry.fork) ||
+      (filter === "recent" && entry.recent) || (filter === "source" && entry.source !== null) || (filter === "private" && entry.privateSource) || (filter === "forks" && entry.fork) ||
       (filter === "archived" && entry.archived);
     return category && (!term || entry.searchText.includes(term));
   });

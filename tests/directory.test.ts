@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDirectory, filterDirectory, indexRepositories, directoryPage, DIRECTORY_PAGE_SIZE } from "../src/lib/directory";
+import { buildConfidentialDirectory, buildDirectory, filterDirectory, indexRepositories, directoryPage, DIRECTORY_PAGE_SIZE } from "../src/lib/directory";
 import { recentRepositories, newRepositories, isNewRepository } from "../src/lib/repositories";
 import type { Repository, AppProject } from "../src/lib/types";
 
@@ -121,4 +121,22 @@ test("an explicitly approved private-source summary exposes no repository or pri
   assert.equal(entries[0].recent, false);
   assert.equal(filterDirectory(entries, "source", "").length, 0);
   assert.equal(filterDirectory(entries, "live", "").length, 1);
+});
+
+test("the combined directory counts and searches approved private copy without exporting extra fields", () => {
+  const copy = Array.from({ length: 7 }, (_, id) => ({ name: "Private project " + id }));
+  const privateEntries = buildConfidentialDirectory([
+    { ...copy[0], summary: "Game concept and artwork", secret: "never-export", url: "https://private.invalid" } as { name: string; summary: string },
+    ...copy.slice(1),
+  ]);
+  const entries = [...buildDirectory(Array.from({ length: 22 }, (_, id) => makeRepo(id)), [{ ...live, repository: null, sourceVisibility: "private" }]), ...privateEntries];
+  assert.equal(entries.length, 30);
+  assert.equal(filterDirectory(entries, "private", "").length, 8);
+  assert.equal(filterDirectory(entries, "source", "").length, 22);
+  assert.equal(filterDirectory(entries, "all", "artwork")[0].name, "Private project 0");
+  assert.equal(directoryPage(entries, 1).visible.length, 24);
+  assert.equal(directoryPage(entries, 2).visible.length, 6);
+  assert.ok(privateEntries.every(entry => entry.href === null && entry.source === null && entry.website === null && entry.pushedAt === null && !entry.recent));
+  assert.ok(!JSON.stringify(privateEntries).includes("never-export"));
+  assert.ok(!JSON.stringify(privateEntries).includes("private.invalid"));
 });

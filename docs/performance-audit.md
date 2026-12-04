@@ -32,4 +32,8 @@ Build identity generation, footer rendering, and `/api/version` use fixed-size m
 
 No latency claim is inferred from Big O alone; these are algorithmic bounds, not a substitute for measuring production traffic.
 
-Approved private entries render on the server: O(k + s) time/space for k approved entries and s total approved copy characters, with no client payload of private repository metadata. Exclusion hashing takes O(s) time across the names; the fixed-size exclusion set has O(1) storage. Node version checks use O(1) time/space for fixed-size runtime metadata. Both checks stay server-side.
+Approved private display entries are constructed on the server in O(k + s) time/space for k entries and s approved copy characters. Only approved names, summaries and empty metadata fields join the interactive directory payload; no private API records are fetched or serialized. Public and approved private entries share search, category filters, totals and pagination (24 rows per page). Exclusion hashing takes O(s) time across the names; the fixed-size exclusion set has O(1) storage. Node version checks use O(1) time/space for fixed-size runtime metadata. Both checks stay server-side.
+
+## Reviewed project galleries
+
+`ProjectGallery` is a Server Component used only after each detail route's visibility gate. The reviewed manifest is indexed once in O(g) time/space for g galleries; per-page lookup is average O(1), with at most two images and O(1) rendering space. No gallery JavaScript or raw repository/README data enters the client. Next Image provides responsive lazy-loaded images with intrinsic dimensions. The directory retains its bounded 24-row render; substring search remains O(n + s), with O(n) result references, for n approved entries and s searched characters.

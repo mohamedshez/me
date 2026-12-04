@@ -1,0 +1,282 @@
+{
+  "ai-studio-site-boilerplate": [
+    {
+      "src": "/projects/previews/ai-studio-site-boilerplate-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "ai-studio-site-boilerplate \u2014 public source and documentation",
+      "title": "ai-studio-site-boilerplate \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "b1000n": [
+    {
+      "src": "/projects/previews/b1000n-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "b1000n \u2014 public source and documentation",
+      "title": "b1000n \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "benchmark-snowflake-tables": [
+    {
+      "src": "/projects/previews/benchmark-snowflake-tables-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "benchmark-snowflake-tables \u2014 public source and documentation",
+      "title": "benchmark-snowflake-tables \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "bluise": [
+    {
+      "src": "/projects/previews/bluise-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "bluise \u2014 public source and documentation",
+      "title": "bluise \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "bmp-ui": [
+    {
+      "src": "/projects/previews/bmp-ui-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "bmp-ui \u2014 public source and documentation",
+      "title": "bmp-ui \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "cohort-builder": [
+    {
+      "src": "/projects/previews/cohort-builder-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "cohort-builder \u2014 public source and documentation",
+      "title": "cohort-builder \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "cohort-diff-tool": [
+    {
+      "src": "/projects/previews/cohort-diff-tool-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "cohort-diff-tool \u2014 public source and documentation",
+      "title": "cohort-diff-tool \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "find-quads": [
+    {
+      "src": "/projects/previews/find-quads-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "find-quads \u2014 public source and documentation",
+      "title": "find-quads \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "front-end-templates": [
+    {
+      "src": "/projects/previews/front-end-templates-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "front-end-templates \u2014 public source and documentation",
+      "title": "front-end-templates \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "kmax-lamp-stack": [
+    {
+      "src": "/projects/previews/kmax-lamp-stack-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "kmax-lamp-stack \u2014 public source and documentation",
+      "title": "kmax-lamp-stack \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "mouse-jiggler": [
+    {
+      "src": "/projects/previews/mouse-jiggler-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "mouse-jiggler \u2014 public source and documentation",
+      "title": "mouse-jiggler \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "nextjs-todo-list": [
+    {
+      "src": "/projects/previews/nextjs-todo-list-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "nextjs-todo-list \u2014 public source and documentation",
+      "title": "nextjs-todo-list \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "ngx-admin-light": [
+    {
+      "src": "/projects/previews/ngx-admin-light-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "ngx-admin-light \u2014 public source and documentation",
+      "title": "ngx-admin-light \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "nuxt.js-bluise": [
+    {
+      "src": "/projects/previews/nuxt.js-bluise-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "nuxt.js-bluise \u2014 public source and documentation",
+      "title": "nuxt.js-bluise \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "osiris": [
+    {
+      "src": "/projects/previews/osiris-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "osiris \u2014 public source and documentation",
+      "title": "osiris \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "rtfmt": [
+    {
+      "src": "/projects/previews/rtfmt-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "rtfmt \u2014 public source and documentation",
+      "title": "rtfmt \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "tabler": [
+    {
+      "src": "/projects/previews/tabler-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "tabler \u2014 public source and documentation",
+      "title": "tabler \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "worldview-ui": [
+    {
+      "src": "/projects/previews/worldview-ui-source.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "worldview-ui \u2014 public source and documentation",
+      "title": "worldview-ui \u2014 public source and documentation",
+      "kind": "Source / documentation preview",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "kash-lv": [
+    {
+      "src": "/projects/previews/kash-home.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "KASH.lv \u2014 marketplace homepage",
+      "title": "KASH.lv \u2014 marketplace homepage",
+      "kind": "Website screenshot",
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "src": "/projects/previews/kash-browse.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "KASH.lv \u2014 browsing local adverts",
+      "title": "KASH.lv \u2014 browsing local adverts",
+      "kind": "Website screenshot",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "MotoPack": [
+    {
+      "src": "/projects/motopack/route-planner.png",
+      "width": 600,
+      "height": 1308,
+      "alt": "MotoPack \u2014 route planner",
+      "title": "MotoPack \u2014 route planner",
+      "kind": "Public README screenshot",
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "src": "/projects/motopack/weather-shield.png",
+      "width": 600,
+      "height": 1308,
+      "alt": "MotoPack \u2014 route weather forecast",
+      "title": "MotoPack \u2014 route weather forecast",
+      "kind": "Public README screenshot",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "todo-app-nextjs": [
+    {
+      "src": "/projects/todo/light-mode.png",
+      "width": 625,
+      "height": 575,
+      "alt": "Todo \u2014 light theme",
+      "title": "Todo \u2014 light theme",
+      "kind": "Public README screenshot",
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "src": "/projects/todo/dark-mode.png",
+      "width": 627,
+      "height": 594,
+      "alt": "Todo \u2014 dark theme",
+      "title": "Todo \u2014 dark theme",
+      "kind": "Public README screenshot",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "me": [
+    {
+      "src": "/projects/previews/me-home.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "shez.app \u2014 portfolio homepage",
+      "title": "shez.app \u2014 portfolio homepage",
+      "kind": "Website screenshot",
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "worldosview": [
+    {
+      "src": "/projects/previews/worldosview-docs.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "WorldOSView \u2014 public documentation and API guide",
+      "title": "WorldOSView \u2014 public documentation and API guide",
+      "kind": "Documentation screenshot",
+      "reviewedAt": "2026-12-04"
+    }
+  ]
+}

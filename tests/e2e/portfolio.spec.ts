@@ -156,12 +156,13 @@ test("approved private-source product has a public summary without repository or
 
 test("confidential project listings show only approved copy and no links", async ({ page }) => {
   await page.goto("/projects");
+  await page.getByRole("button", { name: "Private projects", exact: true }).click();
   const entries = page.locator(".confidential-project");
   await expect(entries).toHaveCount(7);
   await expect(entries.locator("a, button, img, time")).toHaveCount(0);
   await expect(entries.getByRole("heading", { name: "Chrono-Syndicate: Ouroboros", exact: true })).toBeVisible();
   for (const entry of await entries.all()) {
-    await expect(entry.locator("h3")).toBeVisible();
+    await expect(entry.getByRole("heading")).toBeVisible();
     await expect(entry.getByText("Private · Confidential", { exact: true })).toBeVisible();
     if (await entry.getByRole("heading", { name: "Chrono-Syndicate: Ouroboros", exact: true }).count()) {
       await expect(entry.locator("p")).toHaveText([
@@ -172,4 +173,50 @@ test("confidential project listings show only approved copy and no links", async
       await expect(entry.locator("p")).toHaveText("Private · Confidential");
     }
   }
+});
+
+test("all approved projects share the total, search and pagination", async ({ page, request }) => {
+  const feed = await (await request.get("/api/projects")).json();
+  const total = feed.repositories.length + 8;
+  await page.goto("/projects");
+  await expect(page.locator(".directory-summary")).toContainText(total + " projects");
+  await expect(page.locator(".directory-row")).toHaveCount(Math.min(total, 24));
+  if (total > 24) {
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await expect(page.getByRole("navigation", { name: "Project pages" })).toContainText("Page 2");
+  }
+  const search = page.getByRole("searchbox", { name: "Search projects" });
+  await search.fill("Chrono-Syndicate");
+  await expect(page.locator(".directory-row")).toHaveCount(1);
+  await expect(page.locator(".directory-summary")).toContainText("1 project");
+  await expect(page.locator(".directory-row")).toContainText("Concept-stage PC game");
+  await expect(page.locator(".directory-row a")).toHaveCount(0);
+  await search.fill("");
+  await page.getByRole("button", { name: "Private projects", exact: true }).click();
+  await expect(page.locator(".directory-summary")).toContainText("8 projects");
+});
+
+test("project galleries load, reflow and open full-size images", async ({ page, request }, info) => {
+  for (const [route, count] of [["/work/kash-lv", 2], ["/work/motopack", 2], ["/projects/todo-app-nextjs", 2], ["/projects/cohort-diff-tool", 1]] as const) {
+    await page.goto(route);
+    const gallery = page.getByTestId("project-gallery");
+    await gallery.scrollIntoViewIfNeeded();
+    await expect(gallery.getByRole("img")).toHaveCount(count);
+    for (const image of await gallery.getByRole("img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(element => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect(image).toHaveAttribute("loading", "lazy");
+    }
+    for (const link of await gallery.getByRole("link").all()) {
+      const href = await link.getAttribute("href");
+      expect(href).toMatch(/^\/projects\/.*\.(jpg|png)$/);
+      expect((await request.get(href!)).status()).toBe(200);
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.goto("/work/kash-lv");
+  await page.getByTestId("project-gallery").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `artifacts/kash-gallery-${info.project.name}.png`, fullPage: true });
+  await page.getByTestId("project-gallery").screenshot({ path: `artifacts/kash-gallery-detail-${info.project.name}.png` });
 });
