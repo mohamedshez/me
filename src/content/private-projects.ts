@@ -1,4 +1,4 @@
-// Owner-approved public copy, refreshed 2026-12-04. Names only for new entries.
+// Owner-approved public copy, refreshed 2026-12-05. Names only for new entries.
 // No private repository metadata or links.
 // Only Chrono-Syndicate has approval for a short concept summary here.
 // KASH.lv has a separate, explicitly approved public product summary.
@@ -17,8 +17,10 @@ export const confidentialProjects: readonly { name: string; summary?: string }[]
   { name: "innerlog" },
   { name: "kash-donate" },
   { name: "kash-mobile" },
+  { name: "kerbside" },
   { name: "kinkeep" },
   { name: "pocketplot" },
+  { name: "roomloom" },
   { name: "shez-stream-studio" },
   { name: "strapi-cms-kash" },
 ];

@@ -146,7 +146,7 @@ test("the refreshed private catalog exposes names only except the approved game 
   const { isAllowedProjectName } = await import("../src/lib/project-exclusions");
   const names = new Set(confidentialProjects.map(project => project.name));
   assert.equal(names.size, confidentialProjects.length);
-  for (const name of ["citewise", "designmint", "fluentalk", "foresight", "hearthside", "innerlog", "kinkeep", "pocketplot"]) {
+  for (const name of ["citewise", "designmint", "fluentalk", "foresight", "hearthside", "innerlog", "kerbside", "kinkeep", "pocketplot", "roomloom"]) {
     assert.ok(names.has(name), `${name} must appear in the approved directory`);
   }
   for (const project of confidentialProjects) {
