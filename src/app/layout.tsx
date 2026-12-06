@@ -8,7 +8,6 @@ import "./globals.css";
 
 const sans = localFont({ src: "../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2", variable: "--font-sans", display: "swap" });
 const mono = localFont({ src: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", variable: "--font-mono", display: "swap" });
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "https://www.shez.app"),
   title: { default: "Mohamed Shez - Senior Full-Stack Engineer", template: "%s | Mohamed Shez" },

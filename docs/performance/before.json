@@ -1,0 +1,66 @@
+{
+  "method": "production next start; fresh process and empty fetch cache per trial; controlled empty public feed with 250ms response delay; complete HTML download on loopback; three trials",
+  "node": "v24.22.3",
+  "rows": [
+    {
+      "route": "/about",
+      "cold_ms": [
+        246.8,
+        159.3,
+        254.4
+      ],
+      "cold_median_ms": 246.8,
+      "warm_ms": [
+        12.4,
+        12.5,
+        13.0
+      ],
+      "warm_median_ms": 12.5
+    },
+    {
+      "route": "/work/kash-lv",
+      "cold_ms": [
+        539.6,
+        508.7,
+        552.3
+      ],
+      "cold_median_ms": 539.6,
+      "warm_ms": [
+        12.6,
+        16.6,
+        15.3
+      ],
+      "warm_median_ms": 15.3
+    },
+    {
+      "route": "/work/foresight",
+      "cold_ms": [
+        434.4,
+        524.8,
+        516.9
+      ],
+      "cold_median_ms": 516.9,
+      "warm_ms": [
+        12.2,
+        12.7,
+        12.7
+      ],
+      "warm_median_ms": 12.7
+    },
+    {
+      "route": "/projects",
+      "cold_ms": [
+        480.7,
+        511.9,
+        647.3
+      ],
+      "cold_median_ms": 511.9,
+      "warm_ms": [
+        14.7,
+        14.3,
+        15.2
+      ],
+      "warm_median_ms": 14.7
+    }
+  ]
+}

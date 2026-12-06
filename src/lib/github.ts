@@ -1,4 +1,5 @@
 import "server-only";
+import { resolveProjectDetail } from "./project-detail";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { CACHE_SECONDS, GITHUB_OWNER, normalizeRepositories, isFreshFeed } from "./repositories";
@@ -70,3 +71,7 @@ export const getPublicPortfolio = cache(async () => {
   const feed = await getProjectFeed();
   return { ...feed, applications: [...approvedPrivateProjects, ...publicApplications(feed.repositories, applications)], byName: indexRepositories(feed.repositories) };
 });
+
+// O(a) module-level index; average O(1) approved-private lookup, no network dependency.
+const approvedBySlug = new Map(approvedPrivateProjects.map(app => [app.slug, app]));
+export const getProjectDetail = cache((slug: string) => resolveProjectDetail(slug, approvedBySlug, getPublicPortfolio));

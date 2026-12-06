@@ -2,23 +2,23 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ExternalLink } from "@/components/shared";
-import { getPublicPortfolio } from "@/lib/github";
+import { getProjectDetail } from "@/lib/github";
 import { formatDate } from "@/lib/format";
 import { ProjectGallery } from "@/components/project-gallery";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const feed = await getPublicPortfolio();
-  const app = feed.applications.find(item => item.slug === slug);
+  const detail = await getProjectDetail(slug);
+  const app = detail?.app;
   return app ? { title: app.name, description: app.summary, alternates: { canonical: `/work/${app.slug}` } } : { title: "Project unavailable", robots: { index: false, follow: false } };
 }
 export default async function AppPage({ params }: Props) {
   const { slug } = await params;
-  const feed = await getPublicPortfolio();
-  const app = feed.applications.find(item => item.slug === slug);
+  const detail = await getProjectDetail(slug);
+  const app = detail?.app;
   if (!app) notFound();
-  const repo = app.repository ? feed.byName.get(app.repository) : undefined;
+  const repo = detail?.repo;
   return <div className="site-container page-content">
     <Link href="/projects" className="back-link">← All projects</Link>
     <span className="eyebrow">{app.category}</span><h1>{app.name}</h1><p className="lede">{app.summary}</p>
