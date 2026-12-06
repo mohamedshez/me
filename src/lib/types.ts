@@ -24,6 +24,8 @@ export type AppProject = {
   summary: string;
   url: string | null;
   liveCheckedAt?: string;
+  websiteStatus?: "unavailable";
+  additionalLinks?: readonly { label: string; url: string }[];
   repository: string | null;
   sourceVisibility?: "private";
   technologies: string[];

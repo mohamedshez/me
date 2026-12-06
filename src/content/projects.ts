@@ -169,6 +169,21 @@ export const approvedPrivateProjects: AppProject[] = [{
     "Explore the public app using its live website link.",
     "Source code and implementation details remain private."
   ]
+},
+{
+  slug: "chrono-syndicate", name: "Chrono-Syndicate: Ouroboros", category: "Game · Project website",
+  summary: "Concept-stage PC game exploring time travel across multiple eras, with a focus on storytelling, world-building and concept art.",
+  url: "https://cso.shez.app", liveCheckedAt: "2026-12-06", repository: null, sourceVisibility: "private",
+  technologies: [], responsibility: "Personal game project",
+  notes: ["Explore the project website for its public introduction.", "Source code and private project material are not published here."],
+},
+{
+  slug: "kash-cms", name: "KASH CMS", category: "Web · Content management",
+  summary: "Content management for KASH.lv. The development environment requires Vercel sign-in.",
+  url: "https://cms.kash.lv", liveCheckedAt: "2026-12-06", websiteStatus: "unavailable",
+  additionalLinks: [{ label: "Development CMS · sign-in required", url: "https://cms.dev.kash.lv" }],
+  repository: null, sourceVisibility: "private", technologies: [], responsibility: "KASH.lv content management",
+  notes: ["The production address returned a service-unavailable response when checked on 6 December 2026.", "The development address redirects to Vercel sign-in. Neither environment is presented as a public demo.", "Repository links and implementation details remain private."],
 }];
 
 // Server-consumed editorial copy. Every record must join the current sanitized public feed.

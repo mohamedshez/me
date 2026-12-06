@@ -35,12 +35,15 @@ npm run test:e2e
 
 The site describes Mohamed and his own work only. It does not ingest GitHub company, biography, organisation membership, LinkedIn content, employment history, or repository README text. Only owner-matched, explicitly public repository metadata is accepted. A server-side exclusion policy blocks restricted affiliations from names, descriptions, topics, languages, and destination links before rendering or API serialization. Private repositories are never queried or listed automatically.
 
-Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Only owner-approved private project names and the expressly approved Chrono-Syndicate concept summary may appear in `src/content/private-projects.ts`. KASH.lv and ten live apps have separately approved summaries in `approvedPrivateProjects`; the apps use owner-approved custom subdomains, verified on 2026-12-06; private source links, client details, admin/development URLs, and repository activity remain excluded. Explicit third-party exclusions are applied server-side using name fingerprints, so their names are not published in source. The public CV contains no private project details. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
+Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Name-only private entries remain in `src/content/private-projects.ts`. Chrono-Syndicate has an approved summary and https://cso.shez.app in `approvedPrivateProjects`. The owner also approved the production and development KASH CMS addresses; these are labelled separately from public live demos. KASH.lv and ten live apps have separately approved summaries in `approvedPrivateProjects`; the apps use owner-approved custom subdomains, verified on 2026-12-06; private source links, client details, admin/development URLs, and repository activity remain excluded. Explicit third-party exclusions are applied server-side using name fingerprints, so their names are not published in source. The public CV contains no private project details. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
 
 ## Live applications
 
 | Application | Live address | Public source |
 | --- | --- | --- |
+| Chrono-Syndicate (private source) | https://cso.shez.app | Not published |
+| KASH CMS (unavailable when checked) | https://cms.kash.lv | Not published |
+| KASH CMS development (sign-in required) | https://cms.dev.kash.lv | Not published |
 | KASH.lv (private source) | https://kash.lv | Not published |
 | Foresight (private source) | https://foresight.shez.app | Not published |
 | Citewise (private source) | https://citewise.shez.app | Not published |
@@ -125,6 +128,6 @@ The homepage portrait follows the owner's public GitHub avatar automatically. Th
 
 `src/content/project-gallery.json` contains manually reviewed public screenshots. `ProjectGallery` renders at most two local images after the route passes its current visibility gate. Add a reviewed image under `public/projects/`, its real dimensions, descriptive alt text, source type, and review date to the manifest. Public GitHub metadata continues to refresh daily; screenshots are dated editorial assets and never scraped from private repositories or admin sessions. New projects still appear automatically even before a screenshot is curated.
 
-The initial set covers 22 public repositories plus KASH.lv. KASH and shez.app use signed-out website captures; MotoPack and Todo use their published README images. WorldOSView uses its public documentation because the capture browser lacks WebGL; other repositories use explicitly labelled public source/documentation previews. These previews are not claims of an original UI or authorship of upstream work. Confidential name-only entries and Chrono-Syndicate have no galleries or detail links.
+The initial set covers 22 public repositories plus KASH.lv. KASH and shez.app use signed-out website captures; MotoPack and Todo use their published README images. WorldOSView uses its public documentation because the capture browser lacks WebGL; other repositories use explicitly labelled public source/documentation previews. These previews are not claims of an original UI or authorship of upstream work. Confidential name-only entries have no galleries or detail links. Chrono-Syndicate has an approved detail page and website link, but no private imagery or source links.
 
 All captures were reviewed on 2026-12-04. Provenance is recorded in `docs/project-gallery-sources.md`.

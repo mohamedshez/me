@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const [portrait, feed] = await Promise.all([getPortrait(), getPublicPortfolio()]);
   const selected = feed.applications.slice(0, 4);
-  const demos = feed.applications.filter(app => app.url && app.repository !== "me");
+  const demos = feed.applications.filter(app => app.url && !app.websiteStatus && app.repository !== "me");
   return <>
     <section className="hero blueprint-grid"><div className="site-container hero-grid">
       <div className="hero-copy">

@@ -50,7 +50,7 @@ test("navigation, technology search, source-only projects and theme work", async
   await expect(page.locator('.directory-row a[href="https://www.shez.app"]')).toHaveCount(0);
   await search.fill("");
   await page.getByRole("button", { name: "Live websites", exact: true }).click();
-  await expect(page.locator(".directory-row")).toHaveCount(15);
+  await expect(page.locator(".directory-row")).toHaveCount(16);
   await page.getByRole("button", { name: "Updated in 60 days", exact: true }).click();
   await expect(page.getByRole("link", { name: "MotoPack", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "MotoPack", exact: true }).click();
@@ -162,18 +162,10 @@ test("confidential project listings show only approved copy and no links", async
   const entries = page.locator(".confidential-project");
   await expect(entries).toHaveCount(confidentialProjects.length);
   await expect(entries.locator("a, button, img, time")).toHaveCount(0);
-  await expect(entries.getByRole("heading", { name: "Chrono-Syndicate: Ouroboros", exact: true })).toBeVisible();
   for (const entry of await entries.all()) {
     await expect(entry.getByRole("heading")).toBeVisible();
     await expect(entry.getByText("Private · Confidential", { exact: true })).toBeVisible();
-    if (await entry.getByRole("heading", { name: "Chrono-Syndicate: Ouroboros", exact: true }).count()) {
-      await expect(entry.locator("p")).toHaveText([
-        "Concept-stage PC game exploring time travel across multiple eras, with a focus on storytelling, world-building and concept art.",
-        "Private · Confidential",
-      ]);
-    } else {
-      await expect(entry.locator("p")).toHaveText("Private · Confidential");
-    }
+    await expect(entry.locator("p")).toHaveText("Private · Confidential");
   }
 });
 
@@ -193,7 +185,8 @@ test("all approved projects share the total, search and pagination", async ({ pa
   await expect(page.locator(".directory-row")).toHaveCount(1);
   await expect(page.locator(".directory-summary")).toContainText("1 project");
   await expect(page.locator(".directory-row")).toContainText("Concept-stage PC game");
-  await expect(page.locator(".directory-row a")).toHaveCount(0);
+  await expect(page.locator('.directory-row a[href="https://cso.shez.app"]')).toHaveCount(1);
+  await expect(page.locator('.directory-row a[href*="github.com"]')).toHaveCount(0);
   await search.fill("");
   await page.getByRole("button", { name: "Private projects", exact: true }).click();
   await expect(page.locator(".directory-summary")).toContainText(`${privateCount} projects`);
@@ -234,7 +227,7 @@ test("project galleries load, reflow and open full-size images", async ({ page, 
 
 test("ten private-source apps have custom-domain links and approved detail pages", async ({ page, request }) => {
   test.setTimeout(90000);
-  const apps = approvedPrivateProjects.filter(app => app.slug !== "kash-lv");
+  const apps = approvedPrivateProjects.filter(app => app.url?.endsWith(".shez.app") && app.slug !== "chrono-syndicate");
   await page.goto("/projects");
   await page.getByRole("button", { name: "Live websites", exact: true }).click();
   for (const app of apps) {
@@ -254,4 +247,26 @@ test("ten private-source apps have custom-domain links and approved detail pages
     expect(sitemap).toContain(`https://www.shez.app/work/${app.slug}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+});
+
+
+test("Chrono has a public website and CMS environments are labelled accurately", async ({ page }) => {
+  await page.goto("/work/chrono-syndicate");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Chrono-Syndicate: Ouroboros");
+  await expect(page.getByRole("link", { name: "Visit live website" })).toHaveAttribute("href", "https://cso.shez.app");
+  await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
+  await page.goto("/work/kash-cms");
+  await expect(page.getByRole("link", { name: "Production CMS", exact: true })).toHaveAttribute("href", "https://cms.kash.lv");
+  await expect(page.getByRole("link", { name: "Development CMS · sign-in required" })).toHaveAttribute("href", "https://cms.dev.kash.lv");
+  await expect(page.getByRole("link", { name: "Visit live website" })).toHaveCount(0);
+  await expect(page.locator("main")).toContainText("service-unavailable");
+  await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto("/projects");
+  await page.getByRole("searchbox", { name: "Search projects" }).fill("KASH CMS");
+  await expect(page.locator(".directory-row")).toHaveCount(1);
+  await expect(page.locator(".directory-row")).toContainText("Not verified live");
+  await expect(page.locator('.directory-row a[href="https://cms.dev.kash.lv"]')).toBeVisible();
+  await page.getByRole("button", { name: "Live websites", exact: true }).click();
+  await expect(page.locator(".directory-row")).toHaveCount(0);
 });

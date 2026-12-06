@@ -141,14 +141,14 @@ test("the combined directory counts and searches approved private copy without e
   assert.ok(!JSON.stringify(privateEntries).includes("private.invalid"));
 });
 
-test("the refreshed private catalog exposes names only except the approved game summary", async () => {
+test("the remaining confidential catalog exposes names only", async () => {
   const { confidentialProjects } = await import("../src/content/private-projects");
   const { isAllowedProjectName } = await import("../src/lib/project-exclusions");
   const names = new Set(confidentialProjects.map(project => project.name));
   assert.equal(names.size, confidentialProjects.length);
   for (const project of confidentialProjects) {
     assert.ok(isAllowedProjectName(project.name));
-    assert.deepEqual(Object.keys(project).sort(), project.name === "Chrono-Syndicate: Ouroboros" ? ["name", "summary"] : ["name"]);
+    assert.deepEqual(Object.keys(project).sort(), ["name"]);
   }
   const entries = buildConfidentialDirectory(confidentialProjects);
   assert.ok(entries.every(entry => entry.source === null && entry.href === null && entry.website === null && entry.pushedAt === null && !entry.recent));
@@ -161,7 +161,7 @@ test("approved live private apps use custom domains without duplicates or privat
   const { confidentialProjects } = await import("../src/content/private-projects");
   const { isAllowedProjectName } = await import("../src/lib/project-exclusions");
   const expected = ["foresight", "citewise", "fluentalk", "designmint", "kinkeep", "innerlog", "pocketplot", "hearthside", "roomloom", "kerbside"];
-  const apps = approvedPrivateProjects.filter(app => app.slug !== "kash-lv");
+  const apps = approvedPrivateProjects.filter(app => app.url?.endsWith(".shez.app") && app.slug !== "chrono-syndicate");
   assert.deepEqual(apps.map(app => app.slug).sort(), expected.sort());
   const confidentialNames = new Set(confidentialProjects.map(project => project.name.toLowerCase()));
   for (const app of apps) {
@@ -177,4 +177,26 @@ test("approved live private apps use custom domains without duplicates or privat
   assert.equal(filterDirectory(entries, "source", "").length, 0);
   assert.ok(entries.every(entry => entry.source === null && entry.pushedAt === null && !entry.recent));
   assert.ok(!JSON.stringify(entries).includes("github.com"));
+});
+
+
+test("approved Chrono and CMS links keep restricted websites out of live demos", async () => {
+  const { approvedPrivateProjects } = await import("../src/content/projects");
+  const { confidentialProjects } = await import("../src/content/private-projects");
+  const entries = buildDirectory([], approvedPrivateProjects);
+  const chrono = entries.find(entry => entry.name === "Chrono-Syndicate: Ouroboros")!;
+  assert.equal(chrono.website, "https://cso.shez.app");
+  assert.equal(chrono.source, null);
+  assert.equal(chrono.live, true);
+  const cms = entries.find(entry => entry.name === "KASH CMS")!;
+  assert.equal(cms.website, "https://cms.kash.lv");
+  assert.equal(cms.websiteStatus, "unavailable");
+  assert.equal(cms.additionalLinks?.[0].url, "https://cms.dev.kash.lv");
+  assert.equal(cms.source, null);
+  assert.equal(cms.live, false);
+  assert.ok(!filterDirectory(entries, "live", "").includes(cms));
+  const privateNames = new Set(confidentialProjects.map(project => project.name));
+  assert.ok(!privateNames.has("Chrono-Syndicate: Ouroboros"));
+  assert.ok(!privateNames.has("strapi-cms-kash"));
+  for (const name of ["black-friday-deal-bot", "embassy-slot-booker", "kash-donate"]) assert.ok(privateNames.has(name));
 });

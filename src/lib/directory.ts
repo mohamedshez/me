@@ -7,6 +7,8 @@ export type DirectoryEntry = {
   description: string;
   href: string | null;
   website: string | null;
+  websiteStatus?: "unavailable";
+  additionalLinks?: readonly { label: string; url: string }[];
   source: string | null;
   privateSource: boolean;
   confidential: boolean;
@@ -55,9 +57,9 @@ export function buildDirectory(repositories: readonly Repository[], applications
     if (repo) linked.add(repo.name);
     entries.push(searchable({
       id: `app:${app.slug}`, name: app.name, description: app.summary,
-      href: `/work/${app.slug}`, website: app.url, source: repo?.url ?? null,
+      href: `/work/${app.slug}`, website: app.url, websiteStatus: app.websiteStatus, additionalLinks: app.additionalLinks, source: repo?.url ?? null,
       privateSource, confidential: false, language: repo?.language ?? null, recent: repo ? isRecentlyUpdated(repo, now) : false, technologies: app.technologies, fork: false,
-      archived: false, pushedAt: repo?.pushedAt ?? null, live: !!app.url, isNew: repo ? isNewRepository(repo, now) : false,
+      archived: false, pushedAt: repo?.pushedAt ?? null, live: !!app.url && !app.websiteStatus, isNew: repo ? isNewRepository(repo, now) : false,
     }, repo?.topics ?? []));
   }
   for (const repo of repositories) {
