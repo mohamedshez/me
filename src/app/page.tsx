@@ -5,7 +5,6 @@ import { person } from "@/content/portfolio";
 import { ContactSection, ExternalLink } from "@/components/shared";
 import { RecentWork } from "@/components/recent-work";
 import { getPortrait, getPublicPortfolio } from "@/lib/github";
-import { formatDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
@@ -39,7 +38,7 @@ export default async function HomePage() {
         <div className="selected-card-footer"><span className="badge">{app.sourceVisibility === "private" ? "Live product · private source" : app.url ? "Live web demo" : "Public source · no web demo"}</span><Link className="text-link" href={`/work/${app.slug}`}>View project <ArrowRight size={16} /></Link></div>
       </article>)}</div>
       {!selected.length && <div className="empty-state"><h3>Explore my public work on GitHub.</h3><p>The project feed is temporarily unavailable. Please use my profile to browse the current public repositories.</p><ExternalLink href={person.github}>Open GitHub</ExternalLink></div>}
-      {demos.length > 0 && <div className="demo-bar"><div><span className="eyebrow">TRY IT IN YOUR BROWSER</span><p>Live websites · links checked {formatDate("2026-12-03")}</p></div><div className="actions">{demos.map(app => <ExternalLink key={app.slug} className="button" href={app.url!}>{app.name}</ExternalLink>)}</div></div>}
+      {demos.length > 0 && <div className="demo-bar"><div><span className="eyebrow">TRY IT IN YOUR BROWSER</span><p>Live apps · public websites</p></div><div className="actions">{demos.map(app => <ExternalLink key={app.slug} className="button" href={app.url!}>{app.name}</ExternalLink>)}</div></div>}
     </section>
     <RecentWork />
     <section className="about-band"><div className="site-container about-band-grid"><div><span className="eyebrow">03 / HOW I WORK</span><h2>The interface is<br />only the beginning.</h2><Link className="text-link" href="/about">Background & skills <ArrowRight size={17} /></Link></div><div className="about-facts"><div><h3>Build for the people using it.</h3><p>Clear navigation, readable interfaces, and interactions that work on small screens.</p></div><div><h3>Connect the whole system.</h3><p>Frontend, APIs, data, testing, and delivery—with maintainability in mind.</p></div><div><h3>Keep improving after launch.</h3><p>Practical iteration, tested changes, and deliberate releases.</p></div></div></div></section>

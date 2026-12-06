@@ -146,9 +146,6 @@ test("the refreshed private catalog exposes names only except the approved game 
   const { isAllowedProjectName } = await import("../src/lib/project-exclusions");
   const names = new Set(confidentialProjects.map(project => project.name));
   assert.equal(names.size, confidentialProjects.length);
-  for (const name of ["citewise", "designmint", "fluentalk", "foresight", "hearthside", "innerlog", "kerbside", "kinkeep", "pocketplot", "roomloom"]) {
-    assert.ok(names.has(name), `${name} must appear in the approved directory`);
-  }
   for (const project of confidentialProjects) {
     assert.ok(isAllowedProjectName(project.name));
     assert.deepEqual(Object.keys(project).sort(), project.name === "Chrono-Syndicate: Ouroboros" ? ["name", "summary"] : ["name"]);
@@ -156,4 +153,28 @@ test("the refreshed private catalog exposes names only except the approved game 
   const entries = buildConfidentialDirectory(confidentialProjects);
   assert.ok(entries.every(entry => entry.source === null && entry.href === null && entry.website === null && entry.pushedAt === null && !entry.recent));
   assert.equal(filterDirectory(entries, "private", "").length, names.size);
+});
+
+
+test("approved live private apps use custom domains without duplicates or private metadata", async () => {
+  const { approvedPrivateProjects } = await import("../src/content/projects");
+  const { confidentialProjects } = await import("../src/content/private-projects");
+  const { isAllowedProjectName } = await import("../src/lib/project-exclusions");
+  const expected = ["foresight", "citewise", "fluentalk", "designmint", "kinkeep", "innerlog", "pocketplot", "hearthside", "roomloom", "kerbside"];
+  const apps = approvedPrivateProjects.filter(app => app.slug !== "kash-lv");
+  assert.deepEqual(apps.map(app => app.slug).sort(), expected.sort());
+  const confidentialNames = new Set(confidentialProjects.map(project => project.name.toLowerCase()));
+  for (const app of apps) {
+    assert.ok(isAllowedProjectName(app.slug));
+    assert.equal(app.url, `https://${app.slug}.shez.app`);
+    assert.equal(app.repository, null);
+    assert.equal(app.sourceVisibility, "private");
+    assert.ok(app.summary.length > 0);
+    assert.ok(!confidentialNames.has(app.slug));
+  }
+  const entries = buildDirectory([], apps);
+  assert.equal(filterDirectory(entries, "live", "").length, 10);
+  assert.equal(filterDirectory(entries, "source", "").length, 0);
+  assert.ok(entries.every(entry => entry.source === null && entry.pushedAt === null && !entry.recent));
+  assert.ok(!JSON.stringify(entries).includes("github.com"));
 });

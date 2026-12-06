@@ -35,13 +35,23 @@ npm run test:e2e
 
 The site describes Mohamed and his own work only. It does not ingest GitHub company, biography, organisation membership, LinkedIn content, employment history, or repository README text. Only owner-matched, explicitly public repository metadata is accepted. A server-side exclusion policy blocks restricted affiliations from names, descriptions, topics, languages, and destination links before rendering or API serialization. Private repositories are never queried or listed automatically.
 
-Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Only owner-approved private project names and the expressly approved Chrono-Syndicate concept summary may appear in `src/content/private-projects.ts`. KASH.lv has a separately approved summary in `approvedPrivateProjects`; private source links, client details, admin/development URLs, and repository activity remain excluded. Explicit third-party exclusions are applied server-side using name fingerprints, so their names are not published in source. The public CV contains no private project details. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
+Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Only owner-approved private project names and the expressly approved Chrono-Syndicate concept summary may appear in `src/content/private-projects.ts`. KASH.lv and ten live apps have separately approved summaries in `approvedPrivateProjects`; the apps use owner-approved custom subdomains, verified on 2026-12-06; private source links, client details, admin/development URLs, and repository activity remain excluded. Explicit third-party exclusions are applied server-side using name fingerprints, so their names are not published in source. The public CV contains no private project details. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
 
 ## Live applications
 
 | Application | Live address | Public source |
 | --- | --- | --- |
 | KASH.lv (private source) | https://kash.lv | Not published |
+| Foresight (private source) | https://foresight.shez.app | Not published |
+| Citewise (private source) | https://citewise.shez.app | Not published |
+| Fluentalk (private source) | https://fluentalk.shez.app | Not published |
+| DesignMint (private source) | https://designmint.shez.app | Not published |
+| KinKeep (private source) | https://kinkeep.shez.app | Not published |
+| InnerLog (private source) | https://innerlog.shez.app | Not published |
+| PocketPlot (private source) | https://pocketplot.shez.app | Not published |
+| Hearthside (private source) | https://hearthside.shez.app | Not published |
+| Roomloom (private source) | https://roomloom.shez.app | Not published |
+| Kerbside (private source) | https://kerbside.shez.app | Not published |
 | OSINT | https://osint.shez.app | https://github.com/mohamedshez/worldosview |
 | WorldviewOS | https://worldviewos.shez.app | https://github.com/mohamedshez/worldview-ui |
 | shez.app | https://www.shez.app | https://github.com/mohamedshez/me |

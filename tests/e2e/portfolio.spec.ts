@@ -50,7 +50,7 @@ test("navigation, technology search, source-only projects and theme work", async
   await expect(page.locator('.directory-row a[href="https://www.shez.app"]')).toHaveCount(0);
   await search.fill("");
   await page.getByRole("button", { name: "Live websites", exact: true }).click();
-  await expect(page.locator(".directory-row")).toHaveCount(5);
+  await expect(page.locator(".directory-row")).toHaveCount(15);
   await page.getByRole("button", { name: "Updated in 60 days", exact: true }).click();
   await expect(page.getByRole("link", { name: "MotoPack", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "MotoPack", exact: true }).click();
@@ -229,4 +229,29 @@ test("project galleries load, reflow and open full-size images", async ({ page, 
   await page.getByTestId("project-gallery").scrollIntoViewIfNeeded();
   await page.screenshot({ path: `artifacts/kash-gallery-${info.project.name}.png`, fullPage: true });
   await page.getByTestId("project-gallery").screenshot({ path: `artifacts/kash-gallery-detail-${info.project.name}.png` });
+});
+
+
+test("ten private-source apps have custom-domain links and approved detail pages", async ({ page, request }) => {
+  test.setTimeout(90000);
+  const apps = approvedPrivateProjects.filter(app => app.slug !== "kash-lv");
+  await page.goto("/projects");
+  await page.getByRole("button", { name: "Live websites", exact: true }).click();
+  for (const app of apps) {
+    const row = page.locator(".directory-row").filter({ has: page.getByRole("heading", { name: app.name, exact: true }) });
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText(app.summary);
+    await expect(row.locator(`a[href="${app.url}"]`)).toBeVisible();
+    await expect(row.locator('a[href*="github.com"]')).toHaveCount(0);
+  }
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const app of apps) {
+    await page.goto(`/work/${app.slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(app.name);
+    await expect(page.locator("main")).toContainText(app.summary);
+    await expect(page.getByRole("link", { name: "Visit live website" })).toHaveAttribute("href", app.url!);
+    await expect(page.locator('main a[href*="github.com"], main a[href*="vercel.app"], main a[href*="admin."], main time')).toHaveCount(0);
+    expect(sitemap).toContain(`https://www.shez.app/work/${app.slug}`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
 });

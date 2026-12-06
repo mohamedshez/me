@@ -8,6 +8,167 @@ export const approvedPrivateProjects: AppProject[] = [{
   url: "https://kash.lv", liveCheckedAt: "2026-12-03", repository: null, sourceVisibility: "private",
   technologies: [], responsibility: "Development & ongoing maintenance",
   notes: ["A public-facing marketplace for Latvia.", "I develop and maintain the product, from the user-facing experience through ongoing improvements.", "The source code is private. Explore the public website for an overview of the product."],
+},
+// Owner-approved app names, descriptions and custom domains, verified 2026-12-06.
+{
+  "slug": "foresight",
+  "name": "Foresight",
+  "category": "Web app · Personal finance",
+  "summary": "Predicts where your money is going; data stays on your device.",
+  "url": "https://foresight.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "citewise",
+  "name": "Citewise",
+  "category": "Web app · Research",
+  "summary": "Answers questions with every claim linked to a source.",
+  "url": "https://citewise.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "fluentalk",
+  "name": "Fluentalk",
+  "category": "Web app · Language learning",
+  "summary": "Speaking practice with an AI tutor in real-life scenarios.",
+  "url": "https://fluentalk.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "designmint",
+  "name": "DesignMint",
+  "category": "Web app · Design",
+  "summary": "Describe a logo, post or banner and get editable designs.",
+  "url": "https://designmint.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "kinkeep",
+  "name": "KinKeep",
+  "category": "Web app · Family care",
+  "summary": "Care for an aging parent remotely: medication reminders, check-ins and video calls.",
+  "url": "https://kinkeep.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "innerlog",
+  "name": "InnerLog",
+  "category": "Web app · Journaling",
+  "summary": "Private journal that shows your mood patterns over time.",
+  "url": "https://innerlog.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "pocketplot",
+  "name": "PocketPlot",
+  "category": "Web app · Interactive stories",
+  "summary": "60–90 second vertical dramas with plot choices.",
+  "url": "https://pocketplot.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "hearthside",
+  "name": "Hearthside",
+  "category": "Web app · Home",
+  "summary": "Smart home controller, room design studio and local marketplace in one.",
+  "url": "https://hearthside.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "roomloom",
+  "name": "Roomloom",
+  "category": "Web app · Room planning",
+  "summary": "3D room planner with true-size AR furniture preview.",
+  "url": "https://roomloom.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
+},
+{
+  "slug": "kerbside",
+  "name": "Kerbside",
+  "category": "Web app · Local marketplace",
+  "summary": "Neighbourhood marketplace for buying, selling and local services.",
+  "url": "https://kerbside.shez.app",
+  "liveCheckedAt": "2026-12-06",
+  "repository": null,
+  "sourceVisibility": "private",
+  "technologies": [],
+  "responsibility": "Personal web application",
+  "notes": [
+    "Explore the public app using its live website link.",
+    "Source code and implementation details remain private."
+  ]
 }];
 
 // Server-consumed editorial copy. Every record must join the current sanitized public feed.
