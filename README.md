@@ -1,26 +1,41 @@
-<div align="center">
-
-<img src="src/app/icon.svg" alt="shez.app logo" width="88">
+```text
+┌────────────────────────────────────────────────────────────────┐
+│  +                                                          +  │
+│                                                                │
+│        S H E Z . A P P                                         │
+│        Personal engineering portfolio                          │
+│                                                                │
+│  +                                                          +  │
+├──────────────────┬──────────────────┬──────────────────────────┤
+│ DRAWING          │ MATERIALS        │ SITE                     │
+│ Blueprint        │ Next.js 16       │ www.shez.app             │
+│                  │ React 19         │                          │
+│ REVISED          │ TypeScript       │ SERVICES                 │
+│ Daily, from      │ Tailwind CSS 4   │ No database              │
+│ GitHub           │ Node.js 24       │ No Python                │
+└──────────────────┴──────────────────┴──────────────────────────┘
+```
 
 # shez.app
 
-**Personal engineering portfolio, with a project list that updates from GitHub every day.**
+A portfolio drawn like a blueprint, with a project list that updates from GitHub every day. **[Visit www.shez.app](https://www.shez.app)**
 
-### [🌐 Open the live site: www.shez.app](https://www.shez.app)
+| FIG. 1 | FIG. 2 | FIG. 3 |
+| :---: | :---: | :---: |
+| <img src="public/projects/previews/kash-home.jpg" alt="KASH.lv homepage" height="210"> | <img src="public/projects/todo/light-mode.png" alt="Todo app in light mode" height="210"> | <img src="public/projects/motopack/route-planner.png" alt="MotoPack route planner" height="210"> |
+| [KASH.lv](https://kash.lv) | [Todo](https://todo.shez.app) | [MotoPack](https://www.shez.app/projects/MotoPack) |
 
-[Run it locally](#run-it-on-your-computer) · [Live applications](#live-applications) · [Releases](#versioning-and-cicd) · [What is in this repository](#what-is-in-this-repository)
+## Sheet index
 
-![Next.js 16](https://img.shields.io/badge/Next.js-16-121619?logo=nextdotjs)
-![React 19](https://img.shields.io/badge/React-19-1d3461?logo=react&logoColor=white)
-![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
-![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-0f7a55?logo=tailwindcss&logoColor=white)
-![Node 24](https://img.shields.io/badge/Node-24-0f7a55?logo=nodedotjs&logoColor=white)
+| Sheet | Contents |
+| :---: | --- |
+| **A** | [Build it](#a--build-it) |
+| **B** | [Content and daily GitHub updates](#b--content-and-daily-github-updates) |
+| **C** | [Live applications](#c--live-applications) |
+| **D** | [Deployment and releases](#d--deployment-and-releases) |
+| **E** | [Details](#e--details) |
 
-</div>
-
-The site is built for Vercel. No Python service or database is needed.
-
-## Run it on your computer
+## A · Build it
 
 You need [Git](https://git-scm.com/downloads) and Node.js 24.22.3 or a newer 24.x. With nvm, `nvm install` picks the version in `.nvmrc`.
 
@@ -32,13 +47,9 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>. Press `Ctrl+C` in the terminal to stop.
+Open <http://localhost:3000>. No settings are needed: the project list reads public GitHub data without a token. The optional settings are in `.env.example`.
 
-## What works without any settings
-
-Everything. The project list reads public GitHub data without a token. The optional settings are in `.env.example`.
-
-## Check your changes
+**Inspection**
 
 ```sh
 npm ci --prefix tools/vercel --ignore-scripts # Ubuntu x64 deployment tooling
@@ -48,15 +59,19 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-## If something goes wrong
+**Site notes**
 
-| Problem | Fix |
-| --- | --- |
-| A command rejects your Node version | Run `nvm use`, or install Node.js 24.22.3 or a newer 24.x. |
-| The project list says it is unavailable | GitHub could not be reached or its hourly limit was used up. Try again later. |
-| Port 3000 is in use | Run `npm run dev -- -p 3001` and open <http://localhost:3001>. |
+1. *A command rejects your Node version:* run `nvm use`, or install Node.js 24.22.3 or a newer 24.x.
+2. *The project list says it is unavailable:* GitHub could not be reached or its hourly limit was used up. Try again later.
+3. *Port 3000 is in use:* run `npm run dev -- -p 3001`.
 
-## Content and daily GitHub updates
+## B · Content and daily GitHub updates
+
+```mermaid
+flowchart LR
+    G["Public GitHub<br/>repositories"] --> F["Privacy filter<br/>on the server"] --> C["24-hour cache"] --> S["shez.app"]
+    H["Hand-written<br/>summaries"] --> S
+```
 
 - The complete public repository inventory comes from `api.github.com/users/mohamedshez/repos`, including pagination. New repositories, descriptions, technologies, links, archive status, forks, and push dates update automatically.
 - Next.js Data Cache retains the normalized feed for **24 hours**. After it expires, the next request triggers revalidation. This is request-driven daily refresh, not a midnight job; an idle website makes no scheduled GitHub requests.
@@ -73,7 +88,7 @@ The site describes Mohamed and his own work only. It does not ingest GitHub comp
 
 Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Name-only private entries remain in `src/content/private-projects.ts`. Chrono-Syndicate has an approved summary and https://cso.shez.app in `approvedPrivateProjects`. The owner also approved the production and development KASH CMS addresses; these are labelled separately from public live demos. KASH.lv and ten live apps have separately approved summaries in `approvedPrivateProjects`; the apps use owner-approved custom subdomains, verified on 2026-12-06; private source links, client details, admin/development URLs, and repository activity remain excluded. Explicit third-party exclusions are applied server-side using name fingerprints, so their names are not published in source. The public CV contains no private project details. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
 
-## Live applications
+## C · Live applications
 
 | Application | Live address | Public source |
 | --- | --- | --- |
@@ -98,7 +113,9 @@ Keep biographical copy and social links in `src/content/portfolio.ts`, and publi
 
 MotoPack and the AI Studio starter are source-only projects, with no verified browser demo. Repository homepages that point back to the portfolio are not represented as demos.
 
-## Deploy on Vercel
+## D · Deployment and releases
+
+### Deploy on Vercel
 
 1. Use the existing Vercel project named `shez-portfolio` for `mohamedshez/me` in the `shez-apps` team. Do not reuse another application’s project. Select Next.js, repository root, and Node.js 24.x. The workflow verifies the destination project name before building or deploying.
 2. In GitHub **Settings → Secrets and variables → Actions**, add three repository secrets:
@@ -111,7 +128,7 @@ MotoPack and the AI Studio starter are source-only projects, with no verified br
 5. Add `www.shez.app` and `shez.app` to the project's domain settings, then apply Vercel's displayed DNS records. The canonical default is `https://www.shez.app`; redirect the apex to `www`, or change `SITE_URL` in the portfolio project if you prefer the apex as canonical. Leave all existing application subdomains with their current projects.
 6. The GitHub inventory uses unauthenticated public API requests. No GitHub token, database, or Python backend is needed at runtime.
 
-## Versioning and CI/CD
+### Versioning and CI/CD
 
 - Every tested production artifact gets a clean semantic tag such as `v1.0.1`. Before building, CI reads all GitHub tags and selects the next unused patch version, using `package.json` as the minimum version. Older build-suffix tags remain unchanged as historical records.
 - The build generates `src/generated/build-info.json`; it is ignored by Git. The footer shows the exact version and links to its tagged source on GitHub. `/api/version` exposes only version, commit, build time, tag URL, and the actual Node runtime version.
@@ -126,13 +143,9 @@ MotoPack and the AI Studio starter are source-only projects, with no verified br
 
 Vercel preview environments instruct search engines not to index them. The live portfolio includes page metadata, breadcrumbs, `/sitemap`, `/sitemap.xml`, `robots.txt`, light/dark themes, keyboard navigation, a mobile menu, and a searchable project directory.
 
-## Styling and performance
+## E · Details
 
-Tailwind CSS 4 runs through the official `@tailwindcss/postcss` plugin. The Blueprint components use Tailwind utilities and `@apply`; theme tokens are defined in `src/app/globals.css` with `@theme inline`. Custom CSS handles the drawing grids and typography details. No runtime Tailwind CDN is used.
-
-The supplied Big O guide is retained in `docs/big-o-agent-guide.md` and required by `AGENTS.md`. See `docs/performance-audit.md` for measured boundaries and honest complexity costs. Repository filtering and normalization stay on the server. Only `/projects` receives the complete derived directory for interactive search, and it renders at most 24 entries per page. The homepage renders at most four selected projects and three recent projects; about/detail routes receive no global repository array.
-
-## What is in this repository
+### Parts list
 
 - `src/app`: page routes, metadata, and the sanitized `/api/projects` endpoint.
 - `src/components`: Blueprint interface and interactive project browsing.
@@ -146,11 +159,17 @@ The supplied Big O guide is retained in `docs/big-o-agent-guide.md` and required
 
 GitHub: https://github.com/mohamedshez · YouTube: https://www.youtube.com/@ShazeAn · Stack Overflow: https://stackoverflow.com/users/6725458/shaze
 
-## Public profile and CV
+### Styling and performance
+
+Tailwind CSS 4 runs through the official `@tailwindcss/postcss` plugin. The Blueprint components use Tailwind utilities and `@apply`; theme tokens are defined in `src/app/globals.css` with `@theme inline`. Custom CSS handles the drawing grids and typography details. No runtime Tailwind CDN is used.
+
+The supplied Big O guide is retained in `docs/big-o-agent-guide.md` and required by `AGENTS.md`. See `docs/performance-audit.md` for measured boundaries and honest complexity costs. Repository filtering and normalization stay on the server. Only `/projects` receives the complete derived directory for interactive search, and it renders at most 24 entries per page. The homepage renders at most four selected projects and three recent projects; about/detail routes receive no global repository array.
+
+### Public profile and CV
 
 The homepage portrait follows the owner's public GitHub avatar automatically. The server checks the avatar's headers once every 24 hours and adds its ETag to the image URL, so a changed photo appears within a day without a deployment or a file change; no GitHub profile fields are read. `public/images/mohamed-shez-enhanced.png` is shown only if GitHub is unreachable and no earlier check is cached. Approved CV skills, education, courses, and interests are curated in `src/content/portfolio.ts` rather than automatically ingesting employment profiles. The homepage, About page, and contact section link to `public/cv/Mohamed-Shez-CV.pdf`, a public skills-and-projects CV prepared from the supplied CVs. Professional work history is intentionally omitted from the public edition; recruiters and companies can contact Mohamed directly for a tailored overview of relevant experience. The original CVs are not published: the public edition preserves the personal-only content policy. Update the curated content and public PDF together when skills or education change.
 
-## Node and build security
+### Node and build security
 
 - `.nvmrc` pins CI and local development to Node.js 24.23.0. The engine range and startup/build checks permit only stable Node 24 releases from the 24.22.3 security baseline onward. Earlier versions and other majors fail closed.
 - Official security baseline: https://nodejs.org/en/blog/release/v24.22.3/; pinned release: https://nodejs.org/en/blog/release/v24.23.0/.
