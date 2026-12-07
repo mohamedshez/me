@@ -1,16 +1,44 @@
-# Mohamed Shez · shez.app
+<div align="center">
 
-Personal engineering portfolio built with **Next.js 16, React 19, TypeScript, Tailwind CSS 4, and the Node.js runtime**. Designed for Vercel. No Python service or database is needed.
+<img src="src/app/icon.svg" alt="shez.app logo" width="88">
 
-## Run locally
+# shez.app
+
+**Personal engineering portfolio, with a project list that updates from GitHub every day.**
+
+### [🌐 Open the live site: www.shez.app](https://www.shez.app)
+
+[Run it locally](#run-it-on-your-computer) · [Live applications](#live-applications) · [Releases](#versioning-and-cicd) · [What is in this repository](#what-is-in-this-repository)
+
+![Next.js 16](https://img.shields.io/badge/Next.js-16-121619?logo=nextdotjs)
+![React 19](https://img.shields.io/badge/React-19-1d3461?logo=react&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-0f7a55?logo=tailwindcss&logoColor=white)
+![Node 24](https://img.shields.io/badge/Node-24-0f7a55?logo=nodedotjs&logoColor=white)
+
+</div>
+
+The site is built for Vercel. No Python service or database is needed.
+
+## Run it on your computer
+
+You need [Git](https://git-scm.com/downloads) and Node.js 24.22.3 or a newer 24.x. With nvm, `nvm install` picks the version in `.nvmrc`.
 
 ```sh
-nvm use
+git clone https://github.com/mohamedshez/me.git
+cd me
+nvm install
 npm ci
 npm run dev
 ```
 
-Production verification:
+Open <http://localhost:3000>. Press `Ctrl+C` in the terminal to stop.
+
+## What works without any settings
+
+Everything. The project list reads public GitHub data without a token. The optional settings are in `.env.example`.
+
+## Check your changes
 
 ```sh
 npm ci --prefix tools/vercel --ignore-scripts # Ubuntu x64 deployment tooling
@@ -19,6 +47,14 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
+
+## If something goes wrong
+
+| Problem | Fix |
+| --- | --- |
+| A command rejects your Node version | Run `nvm use`, or install Node.js 24.22.3 or a newer 24.x. |
+| The project list says it is unavailable | GitHub could not be reached or its hourly limit was used up. Try again later. |
+| Port 3000 is in use | Run `npm run dev -- -p 3001` and open <http://localhost:3001>. |
 
 ## Content and daily GitHub updates
 
@@ -96,7 +132,7 @@ Tailwind CSS 4 runs through the official `@tailwindcss/postcss` plugin. The Blue
 
 The supplied Big O guide is retained in `docs/big-o-agent-guide.md` and required by `AGENTS.md`. See `docs/performance-audit.md` for measured boundaries and honest complexity costs. Repository filtering and normalization stay on the server. Only `/projects` receives the complete derived directory for interactive search, and it renders at most 24 entries per page. The homepage renders at most four selected projects and three recent projects; about/detail routes receive no global repository array.
 
-## Project structure
+## What is in this repository
 
 - `src/app`: page routes, metadata, and the sanitized `/api/projects` endpoint.
 - `src/components`: Blueprint interface and interactive project browsing.
