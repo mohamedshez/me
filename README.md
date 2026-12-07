@@ -1,3 +1,19 @@
+<div align="center">
+
+<img src="src/app/icon.svg" alt="shez.app logo" width="112">
+
+# shez.app
+
+A portfolio drawn like a blueprint, with a project list that updates from GitHub every day. **[Visit www.shez.app](https://www.shez.app)**
+
+![Next.js 16](https://img.shields.io/badge/Next.js-16-5b82d1?style=flat-square&labelColor=14336c&logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-5b82d1?style=flat-square&labelColor=14336c&logo=react&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-5b82d1?style=flat-square&labelColor=14336c&logo=typescript&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-5b82d1?style=flat-square&labelColor=14336c&logo=tailwindcss&logoColor=white)
+![Node 24](https://img.shields.io/badge/Node-24-5b82d1?style=flat-square&labelColor=14336c&logo=nodedotjs&logoColor=white)
+
+</div>
+
 ```text
 ┌────────────────────────────────────────────────────────────────┐
 │  +                                                          +  │
@@ -15,16 +31,6 @@
 │ GitHub           │ Node.js 24       │ No Python                │
 └──────────────────┴──────────────────┴──────────────────────────┘
 ```
-
-# shez.app
-
-A portfolio drawn like a blueprint, with a project list that updates from GitHub every day. **[Visit www.shez.app](https://www.shez.app)**
-
-![Next.js 16](https://img.shields.io/badge/Next.js-16-5b82d1?style=flat-square&labelColor=14336c&logo=nextdotjs&logoColor=white)
-![React 19](https://img.shields.io/badge/React-19-5b82d1?style=flat-square&labelColor=14336c&logo=react&logoColor=white)
-![TypeScript 5](https://img.shields.io/badge/TypeScript-5-5b82d1?style=flat-square&labelColor=14336c&logo=typescript&logoColor=white)
-![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-5b82d1?style=flat-square&labelColor=14336c&logo=tailwindcss&logoColor=white)
-![Node 24](https://img.shields.io/badge/Node-24-5b82d1?style=flat-square&labelColor=14336c&logo=nodedotjs&logoColor=white)
 
 | FIG. 1 | FIG. 2 | FIG. 3 |
 | :---: | :---: | :---: |
