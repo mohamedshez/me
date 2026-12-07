@@ -20,6 +20,12 @@
 
 A portfolio drawn like a blueprint, with a project list that updates from GitHub every day. **[Visit www.shez.app](https://www.shez.app)**
 
+![Next.js 16](https://img.shields.io/badge/Next.js-16-5b82d1?style=flat-square&labelColor=14336c&logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-5b82d1?style=flat-square&labelColor=14336c&logo=react&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-5b82d1?style=flat-square&labelColor=14336c&logo=typescript&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-5b82d1?style=flat-square&labelColor=14336c&logo=tailwindcss&logoColor=white)
+![Node 24](https://img.shields.io/badge/Node-24-5b82d1?style=flat-square&labelColor=14336c&logo=nodedotjs&logoColor=white)
+
 | FIG. 1 | FIG. 2 | FIG. 3 |
 | :---: | :---: | :---: |
 | <img src="public/projects/previews/kash-home.jpg" alt="KASH.lv homepage" height="210"> | <img src="public/projects/todo/light-mode.png" alt="Todo app in light mode" height="210"> | <img src="public/projects/motopack/route-planner.png" alt="MotoPack route planner" height="210"> |
