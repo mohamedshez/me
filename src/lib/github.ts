@@ -11,7 +11,7 @@ import { publicApplications } from "./public-projects";
 import { isAllowedProjectName } from "./project-exclusions";
 import type { ProjectFeed } from "./types";
 
-export const PROJECT_CACHE_TAG = "public-projects-v3";
+export const PROJECT_CACHE_TAG = "public-projects-v4";
 export const PORTRAIT_CACHE_TAG = "github-portrait-v1";
 
 // HEAD only, at most once per 24 hours. A failed refresh keeps the last cached result.

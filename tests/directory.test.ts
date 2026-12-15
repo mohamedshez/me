@@ -141,14 +141,16 @@ test("the combined directory counts and searches approved private copy without e
   assert.ok(!JSON.stringify(privateEntries).includes("private.invalid"));
 });
 
-test("the remaining confidential catalog exposes names only", async () => {
+test("private listings expose only approved summaries and cannot join the public feed", async () => {
   const { confidentialProjects } = await import("../src/content/private-projects");
   const { isAllowedProjectName } = await import("../src/lib/project-exclusions");
   const names = new Set(confidentialProjects.map(project => project.name));
   assert.equal(names.size, confidentialProjects.length);
   for (const project of confidentialProjects) {
-    assert.ok(isAllowedProjectName(project.name));
-    assert.deepEqual(Object.keys(project).sort(), ["name"]);
+    assert.equal(isAllowedProjectName(project.name.toUpperCase()), false);
+    assert.doesNotMatch(project.summary, /https?:|github|@/i);
+    assert.ok(project.summary.trim());
+    assert.deepEqual(Object.keys(project).sort(), ["name", "summary"]);
   }
   const entries = buildConfidentialDirectory(confidentialProjects);
   assert.ok(entries.every(entry => entry.source === null && entry.href === null && entry.website === null && entry.pushedAt === null && !entry.recent));

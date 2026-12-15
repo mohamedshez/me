@@ -159,13 +159,13 @@ test("approved private-source product has a public summary without repository or
 test("confidential project listings show only approved copy and no links", async ({ page }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: "Private projects", exact: true }).click();
-  const entries = page.locator(".confidential-project");
-  await expect(entries).toHaveCount(confidentialProjects.length);
-  await expect(entries.locator("a, button, img, time")).toHaveCount(0);
-  for (const entry of await entries.all()) {
-    await expect(entry.getByRole("heading")).toBeVisible();
-    await expect(entry.getByText("Private · Confidential", { exact: true })).toBeVisible();
-    await expect(entry.locator("p")).toHaveText("Private · Confidential");
+  const search = page.getByRole("searchbox");
+  for (const name of ["iceni-pip", "qa-dashboard"]) {
+    await search.fill(name);
+    const row = page.locator(".confidential-project");
+    await expect(row.getByRole("heading")).toHaveText(name);
+    await expect(row).toContainText("Private · Confidential");
+    await expect(row.locator("a, button, img, time")).toHaveCount(0);
   }
 });
 
@@ -193,6 +193,7 @@ test("all approved projects share the total, search and pagination", async ({ pa
   // Every approved private name must be reachable, not merely counted.
   for (const project of confidentialProjects) {
     await search.fill(project.name);
+    await expect(page.locator(".directory-row")).toContainText(project.summary);
     await expect(page.locator(".directory-row")).toHaveCount(1);
     await expect(page.locator(".directory-row").getByRole("heading")).toHaveText(project.name);
     await expect(page.locator(".directory-row a, .directory-row img, .directory-row time")).toHaveCount(0);
@@ -200,7 +201,7 @@ test("all approved projects share the total, search and pagination", async ({ pa
 });
 
 test("project galleries load, reflow and open full-size images", async ({ page, request }, info) => {
-  for (const [route, count] of [["/work/kash-lv", 2], ["/work/motopack", 2], ["/projects/todo-app-nextjs", 2], ["/projects/cohort-diff-tool", 1]] as const) {
+  for (const [route, count] of [["/work/kash-lv", 2], ["/work/motopack", 2], ["/projects/todo-app-nextjs", 2], ["/projects/mouse-jiggler", 1]] as const) {
     await page.goto(route);
     const gallery = page.getByTestId("project-gallery");
     await gallery.scrollIntoViewIfNeeded();

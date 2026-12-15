@@ -54,28 +54,6 @@
       "reviewedAt": "2026-12-04"
     }
   ],
-  "cohort-builder": [
-    {
-      "src": "/projects/previews/cohort-builder-source.jpg",
-      "width": 1348,
-      "height": 926,
-      "alt": "cohort-builder \u2014 public source and documentation",
-      "title": "cohort-builder \u2014 public source and documentation",
-      "kind": "Source / documentation preview",
-      "reviewedAt": "2026-12-04"
-    }
-  ],
-  "cohort-diff-tool": [
-    {
-      "src": "/projects/previews/cohort-diff-tool-source.jpg",
-      "width": 1348,
-      "height": 926,
-      "alt": "cohort-diff-tool \u2014 public source and documentation",
-      "title": "cohort-diff-tool \u2014 public source and documentation",
-      "kind": "Source / documentation preview",
-      "reviewedAt": "2026-12-04"
-    }
-  ],
   "find-quads": [
     {
       "src": "/projects/previews/find-quads-source.jpg",
@@ -98,17 +76,6 @@
       "reviewedAt": "2026-12-04"
     }
   ],
-  "kmax-lamp-stack": [
-    {
-      "src": "/projects/previews/kmax-lamp-stack-source.jpg",
-      "width": 1348,
-      "height": 926,
-      "alt": "kmax-lamp-stack \u2014 public source and documentation",
-      "title": "kmax-lamp-stack \u2014 public source and documentation",
-      "kind": "Source / documentation preview",
-      "reviewedAt": "2026-12-04"
-    }
-  ],
   "mouse-jiggler": [
     {
       "src": "/projects/previews/mouse-jiggler-source.jpg",
@@ -127,17 +94,6 @@
       "height": 926,
       "alt": "nextjs-todo-list \u2014 public source and documentation",
       "title": "nextjs-todo-list \u2014 public source and documentation",
-      "kind": "Source / documentation preview",
-      "reviewedAt": "2026-12-04"
-    }
-  ],
-  "ngx-admin-light": [
-    {
-      "src": "/projects/previews/ngx-admin-light-source.jpg",
-      "width": 1348,
-      "height": 926,
-      "alt": "ngx-admin-light \u2014 public source and documentation",
-      "title": "ngx-admin-light \u2014 public source and documentation",
       "kind": "Source / documentation preview",
       "reviewedAt": "2026-12-04"
     }

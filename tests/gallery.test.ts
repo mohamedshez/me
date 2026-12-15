@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { confidentialProjects } from "../src/content/private-projects";
 import manifest from "../src/content/project-gallery.json";
 
 test("reviewed galleries use bounded local images and preserve confidentiality", () => {
+  for (const project of confidentialProjects) assert.ok(!Object.hasOwn(manifest, project.name));
   assert.equal(manifest["kash-lv"].length, 2);
   assert.doesNotMatch(JSON.stringify(manifest), /iceni-pip|qa-dashboard|diaceutics|dxrx|admin\.|dev\.kash|chrono-syndicate/i);
   for (const images of Object.values(manifest)) {
