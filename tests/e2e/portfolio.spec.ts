@@ -50,7 +50,7 @@ test("navigation, technology search, source-only projects and theme work", async
   await expect(page.locator('.directory-row a[href="https://www.shez.app"]')).toHaveCount(0);
   await search.fill("");
   await page.getByRole("button", { name: "Live websites", exact: true }).click();
-  await expect(page.locator(".directory-row")).toHaveCount(16);
+  await expect(page.locator(".directory-row")).toHaveCount(10);
   await page.getByRole("button", { name: "Updated in 60 days", exact: true }).click();
   await expect(page.getByRole("link", { name: "MotoPack", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "MotoPack", exact: true }).click();
@@ -88,6 +88,7 @@ test("recruiters can see the portrait, broader skills, live portfolio and downlo
   }
   await page.goto("/projects");
   await page.getByRole("button", { name: "Live websites", exact: true }).click();
+  await page.getByRole("searchbox").fill("shez.app");
   await expect(page.locator('.directory-row a[href="/work/shez-portfolio"]').first()).toBeVisible();
   await expect(page.locator('.directory-row a[href="/projects/me"]')).toHaveCount(0);
   await page.goto("/work/shez-portfolio");
@@ -175,8 +176,8 @@ test("all approved projects share the total, search and pagination", async ({ pa
   const total = feed.repositories.length + privateCount;
   await page.goto("/projects");
   await expect(page.locator(".directory-summary")).toContainText(total + " projects");
-  await expect(page.locator(".directory-row")).toHaveCount(Math.min(total, 24));
-  if (total > 24) {
+  await expect(page.locator(".directory-row")).toHaveCount(Math.min(total, 10));
+  if (total > 10) {
     await page.getByRole("button", { name: "Next", exact: true }).click();
     await expect(page.getByRole("navigation", { name: "Project pages" })).toContainText("Page 2");
   }
@@ -232,6 +233,7 @@ test("ten private-source apps have custom-domain links and approved detail pages
   await page.goto("/projects");
   await page.getByRole("button", { name: "Live websites", exact: true }).click();
   for (const app of apps) {
+    await page.getByRole("searchbox").fill(app.name);
     const row = page.locator(".directory-row").filter({ has: page.getByRole("heading", { name: app.name, exact: true }) });
     await expect(row).toHaveCount(1);
     await expect(row).toContainText(app.summary);
@@ -270,4 +272,26 @@ test("Chrono has a public website and CMS environments are labelled accurately",
   await expect(page.locator('.directory-row a[href="https://cms.dev.kash.lv"]')).toBeVisible();
   await page.getByRole("button", { name: "Live websites", exact: true }).click();
   await expect(page.locator(".directory-row")).toHaveCount(0);
+});
+
+test("directory sorting resets pagination and reverses on desktop and mobile", async ({ page, isMobile }) => {
+  await page.goto("/projects");
+  const rows = page.locator(".directory-row");
+  await page.getByRole("button", { name: "Private projects", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(rows.first().locator(".directory-number")).toHaveText("11");
+  const header = page.getByRole("button", { name: "Project", exact: true });
+  if (isMobile) await page.getByLabel("Sort by", { exact: true }).selectOption("name");
+  else await header.click();
+  await expect(rows.first().locator(".directory-number")).toHaveText("01");
+  const names = () => rows.locator("h2").allTextContents();
+  const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+  const first = await names();
+  expect(first).toEqual([...first].sort(collator.compare));
+  if (isMobile) await page.getByRole("button", { name: "Reverse sort order" }).click();
+  else await header.click();
+  const reversed = await names();
+  expect(reversed).toEqual([...reversed].sort(collator.compare).reverse());
+  expect(reversed[0]).not.toBe(first[0]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

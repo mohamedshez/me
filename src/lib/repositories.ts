@@ -58,6 +58,7 @@ export function normalizeRepositories(input: unknown): Repository[] {
       id: raw.id, name: raw.name, description: description.replace(/\s+/g, " ").trim().slice(0, 500),
       url: `https://github.com/${GITHUB_OWNER}/${raw.name}`,
       homepage, language, topics: topics.slice(0, 12), pushedAt, createdAt: isoDate(raw.created_at),
+      sizeKB: typeof raw.size === "number" && Number.isSafeInteger(raw.size) && raw.size >= 0 ? raw.size : null,
       stars: typeof raw.stargazers_count === "number" ? Math.max(0, Math.floor(raw.stargazers_count)) : 0,
       fork: raw.fork === true, archived: raw.archived === true,
     });

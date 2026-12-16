@@ -8,6 +8,11 @@ const config: NextConfig = {
   images: {
     // GitHub sends max-age=300; hold optimized images for the site's 24-hour refresh window.
     minimumCacheTTL: CACHE_SECONDS,
+    localPatterns: [
+      { pathname: "/portrait" },
+      { pathname: "/images/**", search: "" },
+      { pathname: "/projects/**", search: "" },
+    ],
     remotePatterns: [{ protocol: "https", hostname: AVATAR_HOST, pathname: AVATAR_PATH }],
   },
   async headers() {

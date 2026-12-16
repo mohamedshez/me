@@ -193,8 +193,24 @@
   .filters button { @apply border border-line bg-transparent; font: .875rem/1.5 var(--font-mono),monospace; padding: 10px 14px; }
   .filters button[aria-pressed="true"] { @apply bg-ink text-paper border-ink; }
   .directory-summary { @apply flex items-center justify-between gap-[20px] mt-[28px] py-[17px] border-b border-ink; font: .875rem/1.5 var(--font-mono),monospace; }
-  .directory-row { @apply grid gap-[22px] items-start border-b border-line; grid-template-columns: 28px 1fr auto; padding: 27px 0; }
-  .directory-number { @apply text-muted pt-[3px]; font: .875rem/1.7 var(--font-mono),monospace; }
+  .project-table { @apply lg:table-fixed wrap-anywhere; }
+  .project-table thead { @apply bg-surface font-code text-sm; }
+  .project-table th { @apply font-normal; }
+  .project-table th:first-child { @apply pl-2; }
+  .project-table th:last-child { @apply pr-2; }
+  .project-table [aria-sort] { @apply text-blue; }
+  .directory-row { @apply border-b border-line align-top hover:bg-surface; }
+  .directory-row td { @apply lg:py-5; }
+  .project-stat { @apply font-code text-sm tabular-nums leading-7; }
+  @media (width < 64rem) {
+    .project-table, .project-table tbody { @apply block; }
+    .directory-row { @apply grid gap-y-3 py-5; grid-template-columns: 2rem repeat(3,minmax(0,1fr)); }
+    .directory-row .directory-links { @apply justify-start max-w-none; }
+    .directory-row td:last-child:has(.directory-links:empty) { @apply hidden; }
+    .project-stat { @apply text-sm leading-5 wrap-anywhere; }
+    .project-stat:nth-child(3) { grid-column: 1 / span 2; }
+  }
+  .directory-number { @apply text-muted lg:pl-2; font: .875rem/1.7 var(--font-mono),monospace; }
   .directory-title { @apply flex gap-[12px] items-center flex-wrap; }
   .directory-title h2 { @apply tracking-[-.035em] wrap-anywhere; font: 1.2rem/1.3 var(--font-mono),monospace; }
   .directory-content { @apply min-w-0; }
@@ -202,7 +218,7 @@
   .badge { @apply inline-flex items-center gap-[5px] border border-line text-[.875rem] leading-[1.6] text-muted; padding: 3px 7px; }
   .live-badge { @apply text-green; }
   .directory-meta { @apply flex gap-[15px] flex-wrap text-muted mt-[11px]; font: .875rem/1.6 var(--font-mono),monospace; }
-  .directory-links { @apply flex gap-[15px] items-center flex-wrap justify-end pt-[3px] max-w-[260px] text-[.875rem]; }
+  .directory-links { @apply flex gap-x-4 items-center flex-wrap justify-end max-w-[260px] text-[.875rem]; }
   .directory-links a { @apply inline-flex gap-[5px] items-center py-[3px]; }
   .empty-state { @apply p-[34px] bg-tint border border-line; }
   .empty-state p { @apply max-w-[700px]; margin: 14px 0 20px; }
@@ -271,7 +287,7 @@
       @apply p-[22px]; } .live-app-actions .text-link {
 
       @apply text-[.875rem]; }
-    .directory-row { @apply gap-[15px]; grid-template-columns: 23px 1fr; } .directory-links { @apply justify-start max-w-none; grid-column: 2; }
+
     .github-profile {
 
       @apply p-[24px] gap-[15px]; } .github-profile strong {
@@ -512,7 +528,7 @@
   .link-check-note { @apply mt-8 text-sm; }
   .project-next { @apply mt-12 pt-6 border-t border-line flex flex-wrap gap-8; }
   .directory-content>p { @apply max-w-[72ch] leading-[1.8]; }
-  .directory-meta { @apply flex-wrap; }
+  .directory-meta:empty { @apply hidden; }
   .directory-links a { @apply min-h-11 items-center; }
   @media(max-width: 760px) {
     .hero-grid, .selected-grid { @apply grid-cols-1; }

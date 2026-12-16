@@ -11,22 +11,29 @@ import { publicApplications } from "./public-projects";
 import { isAllowedProjectName } from "./project-exclusions";
 import type { ProjectFeed } from "./types";
 
-export const PROJECT_CACHE_TAG = "public-projects-v4";
+export const PROJECT_CACHE_TAG = "public-projects-v5";
 export const PORTRAIT_CACHE_TAG = "github-portrait-v1";
 
-// HEAD only, at most once per 24 hours. A failed refresh keeps the last cached result.
-const loadPortrait = unstable_cache(async (): Promise<Portrait> => {
+// The page and image route reuse the same daily, fixed-origin download.
+export async function fetchAvatar() {
   const response = await fetch(AVATAR_URL, {
-    method: "HEAD", headers: { "User-Agent": "shez-personal-portfolio" }, cache: "no-store", signal: AbortSignal.timeout(3000),
+    headers: { "User-Agent": "shez-personal-portfolio" },
+    redirect: "error", signal: AbortSignal.timeout(3000),
+    next: { revalidate: CACHE_SECONDS, tags: [PORTRAIT_CACHE_TAG] },
   });
-  const portrait = portraitFromResponse(response);
-  if (!portrait) throw new Error(`Avatar request failed (${response.status})`);
-  return portrait;
-}, [PORTRAIT_CACHE_TAG, AVATAR_URL], { revalidate: CACHE_SECONDS, tags: [PORTRAIT_CACHE_TAG] });
+  const type = response.headers.get("content-type")?.split(";")[0];
+  if (!response.ok || !type || !["image/jpeg", "image/png", "image/webp"].includes(type)) {
+    throw new Error("Avatar unavailable");
+  }
+  return response;
+}
 
 export const getPortrait = cache(async (): Promise<Portrait> => {
-  try { return await loadPortrait(); }
-  catch { return FALLBACK_PORTRAIT; }
+  try {
+    const portrait = portraitFromResponse(await fetchAvatar());
+    if (portrait) return { ...portrait, src: portrait.src.replace(AVATAR_URL, "/portrait?v=4") };
+  } catch { /* The bundled portrait works offline. */ }
+  return FALLBACK_PORTRAIT;
 });
 
 const loadRepositories = unstable_cache(async (): Promise<ProjectFeed> => {

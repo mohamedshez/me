@@ -26,7 +26,7 @@ export function Shell({ children, buildVersion }: { children: React.ReactNode; b
   return <>
     <a href="#main-content" className="skip-link">Skip to content</a>
     <header className="site-header"><div className="header-inner">
-      <Link href="/" className="brand" aria-label="Mohamed Shez home"><span className="brand-mark">s<span>_</span></span><span>shez.app<small>MOHAMED SHEZ</small></span></Link>
+      <Link href="/" className="brand"><span aria-hidden="true" className="brand-mark">s<span>_</span></span><span>shez.app<small>MOHAMED SHEZ</small></span></Link>
       <button className="icon-button mobile-menu" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="primary-navigation" aria-label={menu ? "Close navigation" : "Open navigation"}>{menu ? <X /> : <Menu />}</button>
       <nav id="primary-navigation" className={`primary-nav ${menu ? "is-open" : ""}`} aria-label="Main navigation">
         <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Overview</Link>
@@ -34,7 +34,7 @@ export function Shell({ children, buildVersion }: { children: React.ReactNode; b
         <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About</Link>
         <a href="/#contact">Contact</a>
       </nav>
-      <div className="header-actions"><button className="icon-button" onClick={toggleTheme} aria-label="Toggle colour theme"><Sun className="theme-sun" /><Moon className="theme-moon" /></button><a href={person.github} className="github-link" target="_blank" rel="noopener noreferrer"><Github size={19} /><span>GitHub</span><ArrowUpRight size={14} /></a></div>
+      <div className="header-actions"><button className="icon-button" onClick={toggleTheme} aria-label="Toggle colour theme"><Sun className="theme-sun" /><Moon className="theme-moon" /></button><a href={person.github} className="github-link min-h-11" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><Github size={19} /><span>GitHub</span><ArrowUpRight size={14} /></a></div>
     </div></header>
     <div className="location-bar"><div className="site-container location-inner"><nav aria-label="Breadcrumb"><ol><li><Link href="/">shez.app</Link></li>{segments.length === 0 ? <li aria-current="page">overview</li> : segments.map((segment, i) => <li key={segment}>{i < segments.length - 1 ? <Link href={segment === "work" ? "/projects" : "/" + segments.slice(0, i + 1).join("/")}>{segment}</Link> : <span aria-current="page">{segment.replaceAll("-", " ")}</span>}</li>)}</ol></nav><span className="edition">PERSONAL PORTFOLIO / ENGINEERING EDITION</span></div></div>
     <main id="main-content">{children}</main>

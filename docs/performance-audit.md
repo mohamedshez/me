@@ -1,6 +1,6 @@
 # Big O audit · shez.app
 
-This implementation applies the supplied guide without treating every operation as constant time. `n` is the public repository count, `a` the curated public project count, `s` the total searchable text length, and `p` the visible page size (24).
+This implementation applies the supplied guide without treating every operation as constant time. `n` is the public repository count, `a` the curated public project count, `s` the total searchable text length, and `p` the visible page size (10).
 
 | Operation | Time | Additional space | Boundary |
 | --- | --- | --- | --- |
@@ -9,7 +9,8 @@ This implementation applies the supplied guide without treating every operation 
 | Merge repositories and live apps | O(n + a + s), with Map/Set lookups | O(n + a + s) derived entries and normalized search text | Server; only the interactive directory receives this payload |
 | Select three recent repositories | O(n), including a maximum of three comparisons per eligible item | O(1): at most four temporary references | Server; homepage renders at most three cards |
 | Directory text/category search | O(n) entry checks plus substring matching cost | O(n) references in the worst case | Client; memoized for unchanged entries/query/filter |
-| Directory page rendering | O(p), bounded to 24 rows | O(p) references and elements | Client; all projects remain accessible through pagination |
+| Directory sorting | O(n log n) comparisons, name comparisons depend on length | O(n) references | Client, memoized before filtering |
+| Directory page rendering | O(p), bounded to 10 rows | O(p) references and elements | Client; all projects remain accessible through pagination |
 | Other page repository hydration | No global repository array | O(1) repository data for a detail page, none for About | Server Components render only required content |
 | Daily tab refresh | O(1) timer state | O(1) | Small Client Component; asks Next.js for refreshed server content |
 
@@ -32,7 +33,7 @@ Build identity generation, footer rendering, and `/api/version` use fixed-size m
 
 No latency claim is inferred from Big O alone; these are algorithmic bounds, not a substitute for measuring production traffic.
 
-Approved private display entries are constructed on the server in O(k + s) time/space for k entries and s approved copy characters. Only approved names, summaries and empty metadata fields join the interactive directory payload; no private API records are fetched or serialized. Public and approved private entries share search, category filters, totals and pagination (24 rows per page). Exclusion hashing takes O(s) time across the names; the fixed-size exclusion set has O(1) storage. Node version checks use O(1) time/space for fixed-size runtime metadata. Both checks stay server-side.
+Approved private display entries are constructed on the server in O(k + s) time/space for k entries and s approved copy characters. Only approved names, summaries and empty metadata fields join the interactive directory payload; no private API records are fetched or serialized. Public and approved private entries share search, category filters, totals and pagination (10 rows per page). Exclusion hashing takes O(s) time across the names; the fixed-size exclusion set has O(1) storage. Node version checks use O(1) time/space for fixed-size runtime metadata. Both checks stay server-side.
 
 ## Reviewed project galleries
 

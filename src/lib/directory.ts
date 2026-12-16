@@ -17,15 +17,17 @@ export type DirectoryEntry = {
   technologies: string[];
   fork: boolean;
   archived: boolean;
+  createdAt: string | null;
+  sizeKB: number | null;
   pushedAt: string | null;
   live: boolean;
   isNew: boolean;
   searchText: string;
 };
 export type DirectoryFilter = "all" | "live" | "recent" | "source" | "private" | "forks" | "archived";
-export const DIRECTORY_PAGE_SIZE = 24;
+export const DIRECTORY_PAGE_SIZE = 10;
 
-// Only the requested page allocates a slice, capped at 24 references.
+// Only the requested page allocates a slice, capped at 10 references.
 export function directoryPage(entries: readonly DirectoryEntry[], page: number) {
   const pages = Math.max(1, Math.ceil(entries.length / DIRECTORY_PAGE_SIZE));
   const currentPage = Math.min(Math.max(1, page), pages);
@@ -59,7 +61,7 @@ export function buildDirectory(repositories: readonly Repository[], applications
       id: `app:${app.slug}`, name: app.name, description: app.summary,
       href: `/work/${app.slug}`, website: app.url, websiteStatus: app.websiteStatus, additionalLinks: app.additionalLinks, source: repo?.url ?? null,
       privateSource, confidential: false, language: repo?.language ?? null, recent: repo ? isRecentlyUpdated(repo, now) : false, technologies: app.technologies, fork: false,
-      archived: false, pushedAt: repo?.pushedAt ?? null, live: !!app.url && !app.websiteStatus, isNew: repo ? isNewRepository(repo, now) : false,
+      archived: false, createdAt: repo?.createdAt ?? null, sizeKB: repo?.sizeKB ?? null, pushedAt: repo?.pushedAt ?? null, live: !!app.url && !app.websiteStatus, isNew: repo ? isNewRepository(repo, now) : false,
     }, repo?.topics ?? []));
   }
   for (const repo of repositories) {
@@ -68,7 +70,7 @@ export function buildDirectory(repositories: readonly Repository[], applications
       id: `repo:${repo.id}`, name: repo.name, description: repo.description || "Explore this project on GitHub.",
       href: `/projects/${repo.name}`, website: repo.homepage, source: repo.url,
       privateSource: false, confidential: false, language: repo.language, recent: isRecentlyUpdated(repo, now), technologies: repo.language ? [repo.language] : [], fork: repo.fork, archived: repo.archived,
-      pushedAt: repo.pushedAt, live: false, isNew: isNewRepository(repo, now),
+      createdAt: repo.createdAt, sizeKB: repo.sizeKB, pushedAt: repo.pushedAt, live: false, isNew: isNewRepository(repo, now),
     }, repo.topics));
   }
   return entries;
@@ -81,7 +83,7 @@ export function buildConfidentialDirectory(projects: readonly { name: string; su
     id: `confidential:${project.name}`, name: project.name, description: project.summary ?? "",
     href: null, website: null, source: null, privateSource: true, confidential: true,
     language: null, recent: false, technologies: [], fork: false, archived: false,
-    pushedAt: null, live: false, isNew: false,
+    createdAt: null, sizeKB: null, pushedAt: null, live: false, isNew: false,
   }, []));
 }
 
@@ -96,4 +98,28 @@ export function filterDirectory(entries: readonly DirectoryEntry[], filter: Dire
       (filter === "archived" && entry.archived);
     return category && (!term || entry.searchText.includes(term));
   });
+}
+
+export type SortColumn = "name" | "createdAt" | "pushedAt" | "sizeKB";
+export type DirectorySort = { column: SortColumn; descending: boolean };
+const names = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+// Sort references once per order change. ISO timestamps are normalized to UTC.
+export function sortDirectory(entries: readonly DirectoryEntry[], { column, descending }: DirectorySort) {
+  return [...entries].sort((a, b) => {
+    const x = a[column], y = b[column];
+    if (x === null || y === null) {
+      if (x !== y) return x === null ? 1 : -1;
+    } else {
+      const diff = column === "name" ? names.compare(a.name, b.name) : x < y ? -1 : x > y ? 1 : 0;
+      if (diff) return descending ? -diff : diff;
+    }
+    return names.compare(a.name, b.name) || a.id.localeCompare(b.id, "en");
+  });
+}
+
+export function formatSize(kb: number) {
+  if (kb < 1024) return kb + " KB";
+  const gb = kb >= 1024 ** 2;
+  return Number((kb / (gb ? 1024 ** 2 : 1024)).toFixed(1)) + (gb ? " GB" : " MB");
 }

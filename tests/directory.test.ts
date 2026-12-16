@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildConfidentialDirectory, buildDirectory, filterDirectory, indexRepositories, directoryPage, DIRECTORY_PAGE_SIZE } from "../src/lib/directory";
+import { sortDirectory, buildConfidentialDirectory, buildDirectory, filterDirectory, indexRepositories, directoryPage, DIRECTORY_PAGE_SIZE } from "../src/lib/directory";
 import { recentRepositories, newRepositories, isNewRepository } from "../src/lib/repositories";
 import type { Repository, AppProject } from "../src/lib/types";
 
 const makeRepo = (id: number, extra: Partial<Repository> = {}): Repository => ({
   id, name: `repo-${id}`, description: `Application ${id}`, url: `https://github.com/mohamedshez/repo-${id}`,
-  homepage: null, language: "TypeScript", topics: ["maps"], pushedAt: "2026-09-01T00:00:00Z", createdAt: "2024-01-01T00:00:00Z",
+  homepage: null, sizeKB: null, language: "TypeScript", topics: ["maps"], pushedAt: "2026-09-01T00:00:00Z", createdAt: "2024-01-01T00:00:00Z",
   stars: 0, fork: false, archived: false, ...extra,
 });
 const live: AppProject = { slug: "live", name: "Live product", category: "App", summary: "Fallback", url: "https://example.com", repository: "repo-42", technologies: [], responsibility: "Maintainer", notes: [] };
@@ -25,7 +25,7 @@ test("large directory joins known apps once, keeps every other repository, and n
   const index = indexRepositories(repositories);
   assert.equal(index.get("repo-599"), repositories[599]);
   assert.equal(index.get("missing"), undefined);
-  assert.equal(DIRECTORY_PAGE_SIZE, 24);
+  assert.equal(DIRECTORY_PAGE_SIZE, 10);
 });
 
 test("search matches app names and repository text, language and topics without mutating entries", () => {
@@ -48,7 +48,7 @@ test("pagination exposes every project exactly once and clamps the page after a 
   const { pages } = directoryPage(entries, 1);
   for (let page = 1; page <= pages; page++) {
     const result = directoryPage(entries, page);
-    assert.ok(result.visible.length <= 24);
+    assert.ok(result.visible.length <= 10);
     visited.push(...result.visible.map(entry => entry.id));
   }
   assert.deepEqual(visited, entries.map(entry => entry.id));
@@ -134,8 +134,8 @@ test("the combined directory counts and searches approved private copy without e
   assert.equal(filterDirectory(entries, "private", "").length, 8);
   assert.equal(filterDirectory(entries, "source", "").length, 22);
   assert.equal(filterDirectory(entries, "all", "artwork")[0].name, "Private project 0");
-  assert.equal(directoryPage(entries, 1).visible.length, 24);
-  assert.equal(directoryPage(entries, 2).visible.length, 6);
+  assert.equal(directoryPage(entries, 1).visible.length, 10);
+  assert.equal(directoryPage(entries, 3).visible.length, 10);
   assert.ok(privateEntries.every(entry => entry.href === null && entry.source === null && entry.website === null && entry.pushedAt === null && !entry.recent));
   assert.ok(!JSON.stringify(privateEntries).includes("never-export"));
   assert.ok(!JSON.stringify(privateEntries).includes("private.invalid"));
@@ -201,4 +201,21 @@ test("approved Chrono and CMS links keep restricted websites out of live demos",
   assert.ok(!privateNames.has("Chrono-Syndicate: Ouroboros"));
   assert.ok(!privateNames.has("strapi-cms-kash"));
   for (const name of ["black-friday-deal-bot", "embassy-slot-booker", "kash-donate"]) assert.ok(privateNames.has(name));
+});
+
+test("sorts dates and numeric sizes across pages with missing metadata always last", () => {
+  const entries = [
+    ...buildDirectory([makeRepo(42, { sizeKB: 200, createdAt: "2020-01-01", pushedAt: "2026-01-01" }),
+      makeRepo(2, { sizeKB: 0 }), makeRepo(10, { sizeKB: 12 })], [live]),
+    ...buildConfidentialDirectory([{ name: "Anonymous" }]),
+  ];
+  const ids = (column: Parameters<typeof sortDirectory>[1]["column"], descending = false) =>
+    sortDirectory(entries, { column, descending }).map(entry => entry.name);
+  assert.deepEqual(ids("sizeKB"), ["repo-2", "repo-10", live.name, "Anonymous"]);
+  assert.deepEqual(ids("sizeKB", true), [live.name, "repo-10", "repo-2", "Anonymous"]);
+  assert.equal(ids("createdAt")[0], live.name);
+  assert.equal(ids("pushedAt", true)[0], "repo-2");
+  assert.equal(ids("pushedAt").at(-1), "Anonymous");
+  assert.equal(ids("name")[0], "Anonymous");
+  assert.equal(entries[0].name, live.name);
 });

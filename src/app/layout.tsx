@@ -17,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}><head><script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('shez-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}" }} /></head><body><DailyRefresh /><Shell buildVersion={<BuildVersion />}>{children}</Shell><Analytics /></body></html>;
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}><head><script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('shez-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}" }} /></head><body><DailyRefresh /><Shell buildVersion={<BuildVersion />}>{children}</Shell>{(process.env.VERCEL || process.env.VERCEL_PROJECT_ID) && <Analytics />}</body></html>;
 }

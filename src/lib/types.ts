@@ -8,6 +8,7 @@ export type Repository = {
   topics: string[];
   pushedAt: string | null;
   createdAt: string | null;
+  sizeKB: number | null;
   stars: number;
   fork: boolean;
   archived: boolean;
