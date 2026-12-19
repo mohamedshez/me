@@ -7,7 +7,7 @@ export type DirectoryEntry = {
   description: string;
   href: string | null;
   website: string | null;
-  websiteStatus?: "unavailable";
+  websiteStatus?: "restricted";
   additionalLinks?: readonly { label: string; url: string }[];
   source: string | null;
   privateSource: boolean;

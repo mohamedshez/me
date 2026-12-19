@@ -179,11 +179,40 @@ export const approvedPrivateProjects: AppProject[] = [{
 },
 {
   slug: "kash-cms", name: "KASH CMS", category: "Web · Content management",
-  summary: "Content management for KASH.lv. The development environment requires Vercel sign-in.",
-  url: "https://cms.kash.lv", liveCheckedAt: "2026-12-06", websiteStatus: "unavailable",
+  summary: "Content management for KASH.lv. Both environments require sign-in.",
+  url: "https://cms.kash.lv", liveCheckedAt: "2026-12-19", websiteStatus: "restricted",
   additionalLinks: [{ label: "Development CMS · sign-in required", url: "https://cms.dev.kash.lv" }],
   repository: null, sourceVisibility: "private", technologies: [], responsibility: "KASH.lv content management",
-  notes: ["The production address returned a service-unavailable response when checked on 6 December 2026.", "The development address redirects to Vercel sign-in. Neither environment is presented as a public demo.", "Repository links and implementation details remain private."],
+  notes: ["The production address opens the CMS sign-in page.", "The development address redirects to Vercel sign-in. Neither environment is presented as a public demo.", "Repository links and implementation details remain private."],
+},
+// Public KASH sites, verified 2026-12-19.
+{
+  slug: "kash-health", name: "KASH Health", category: "Web app · Health",
+  summary: "Meal planning, food ideas and gentle movement for adults over 30.",
+  url: "https://health.kash.lv", liveCheckedAt: "2026-12-19", repository: null, sourceVisibility: "private",
+  technologies: [], responsibility: "Personal web application",
+  notes: ["Plan meals, find recipes and follow beginner-friendly movement programmes.", "General education about food and movement, not medical advice.", "Source code and implementation details remain private."],
+},
+{
+  slug: "kash-support", name: "KASH Support", category: "Web · Customer support",
+  summary: "Multilingual customer support chat and a dashboard for handling enquiries.",
+  url: "https://support.kash.lv", liveCheckedAt: "2026-12-19", websiteStatus: "restricted", repository: null, sourceVisibility: "private",
+  technologies: [], responsibility: "KASH.lv customer support",
+  notes: ["Answers customers in English, Latvian and Russian.", "The website link opens the staff sign-in page, so it is not presented as a public demo.", "Source code and implementation details remain private."],
+},
+{
+  slug: "kash-donate", name: "KASH Donate", category: "Web · Donations",
+  summary: "The donations page for KASH, showing what each contribution pays for.",
+  url: "https://donate.kash.lv", liveCheckedAt: "2026-12-19", repository: null, sourceVisibility: "private",
+  technologies: [], responsibility: "KASH.lv donations page",
+  notes: ["See what each contribution pays for.", "Contributions are made on Ko-fi; the page takes no payments itself.", "Source code and implementation details remain private."],
+},
+{
+  slug: "kash-status", name: "KASH Status", category: "Web · Service status",
+  summary: "Live status, 90-day uptime and incident history for every KASH service.",
+  url: "https://status.kash.lv", liveCheckedAt: "2026-12-19", repository: null, sourceVisibility: "private",
+  technologies: [], responsibility: "KASH.lv service monitoring",
+  notes: ["See at a glance whether each KASH service is working.", "Includes uptime history and past incidents.", "Source code and implementation details remain private."],
 }];
 
 // Server-consumed editorial copy. Every record must join the current sanitized public feed.
@@ -224,6 +253,20 @@ export const applications: AppProject[] = [
     url: "https://todo.shez.app", liveCheckedAt: "2026-12-03", repository: "todo-app-nextjs",
     technologies: ["React", "Next.js", "Material UI"], responsibility: "Personal web application",
     notes: ["Create, edit, and delete tasks in a simple interface.", "Local storage keeps tasks in the same browser across page refreshes.", "Built with React, Next.js, and Material UI."],
+  },
+  {
+    slug: "rtfmt", name: "RTFMT", category: "Web · Flood monitoring",
+    summary: "River and sea levels in England: pick a monitoring station and see how the water moved in the last 24 hours.",
+    url: "https://rtfmt.shez.app", liveCheckedAt: "2026-12-19", repository: "rtfmt",
+    technologies: [], responsibility: "Personal web application",
+    notes: ["Choose a monitoring station to see its recent water levels.", "Uses open flood-monitoring data from the Environment Agency.", "The public source shows the implementation and project history."],
+  },
+  {
+    slug: "status-apps", name: "Status", category: "Web · Service status",
+    summary: "One page showing whether each app behind shez.app is online, with response times and uptime history.",
+    url: "https://status.shez.app", liveCheckedAt: "2026-12-19", repository: "status-apps",
+    technologies: ["JavaScript", "GitHub Actions", "GitHub Pages"], responsibility: "Personal web application",
+    notes: ["Checks each public website on a schedule and keeps its recent history.", "A sortable table covers status, response time and uptime.", "A static page with no server to run or pay for."],
   },
   {
     slug: "shez-portfolio", name: "shez.app", category: "Web · Personal portfolio",

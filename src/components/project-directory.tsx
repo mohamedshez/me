@@ -203,7 +203,7 @@ export function ProjectDirectory({
                         {entry.privateSource && !entry.confidential && (
                           <span className="badge">Private source</span>
                         )}
-                        {entry.websiteStatus && <span className="badge">Not verified live</span>}
+                        {entry.websiteStatus && <span className="badge">Sign-in required</span>}
                         {entry.live && <span className="badge live-badge">Live website</span>}
                       </div>
                       {entry.description && <p>{entry.description}</p>}
@@ -235,7 +235,7 @@ export function ProjectDirectory({
                       {entry.website && (
                         <a href={entry.website} target="_blank" rel="noopener noreferrer">
                           {entry.websiteStatus
-                            ? "Production CMS"
+                            ? "Sign in"
                             : entry.privateSource
                               ? "Visit website"
                               : entry.live

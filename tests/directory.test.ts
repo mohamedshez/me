@@ -192,15 +192,23 @@ test("approved Chrono and CMS links keep restricted websites out of live demos",
   assert.equal(chrono.live, true);
   const cms = entries.find(entry => entry.name === "KASH CMS")!;
   assert.equal(cms.website, "https://cms.kash.lv");
-  assert.equal(cms.websiteStatus, "unavailable");
+  assert.equal(cms.websiteStatus, "restricted");
   assert.equal(cms.additionalLinks?.[0].url, "https://cms.dev.kash.lv");
   assert.equal(cms.source, null);
   assert.equal(cms.live, false);
   assert.ok(!filterDirectory(entries, "live", "").includes(cms));
+  const support = entries.find(entry => entry.name === "KASH Support")!;
+  assert.equal(support.websiteStatus, "restricted");
+  assert.equal(support.live, false);
+  for (const name of ["KASH Health", "KASH Donate", "KASH Status"]) {
+    const app = entries.find(entry => entry.name === name)!;
+    assert.equal(app.live, true);
+    assert.equal(app.source, null);
+  }
   const privateNames = new Set(confidentialProjects.map(project => project.name));
   assert.ok(!privateNames.has("Chrono-Syndicate: Ouroboros"));
   assert.ok(!privateNames.has("strapi-cms-kash"));
-  for (const name of ["black-friday-deal-bot", "embassy-slot-booker", "kash-donate"]) assert.ok(privateNames.has(name));
+  for (const name of ["black-friday-deal-bot", "embassy-slot-booker", "kash-mobile"]) assert.ok(privateNames.has(name));
 });
 
 test("sorts dates and numeric sizes across pages with missing metadata always last", () => {

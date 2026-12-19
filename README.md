@@ -98,16 +98,20 @@ flowchart LR
 
 The site describes Mohamed and his own work only. It does not ingest GitHub company, biography, organisation membership, LinkedIn content, employment history, or repository README text. Only owner-matched, explicitly public repository metadata is accepted. A server-side exclusion policy blocks restricted affiliations from names, descriptions, topics, languages, and destination links before rendering or API serialization. Private repositories are never queried or listed automatically.
 
-Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Approved names and short summaries for confidential entries remain in `src/content/private-projects.ts`. Chrono-Syndicate has an approved summary and https://cso.shez.app in `approvedPrivateProjects`. The owner also approved the production and development KASH CMS addresses; these are labelled separately from public live demos. KASH.lv and ten live apps have separately approved summaries in `approvedPrivateProjects`; the apps use owner-approved custom subdomains, verified on 2026-12-06; private source links, client details, admin/development URLs, and repository activity remain excluded. Confidential names are excluded from public GitHub imports even if visibility changes. The public CV contains no private project details. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
+Keep biographical copy and social links in `src/content/portfolio.ts`, and public project descriptions in `src/content/projects.ts`. Approved names and short summaries for confidential entries remain in `src/content/private-projects.ts`. Chrono-Syndicate has an approved summary and https://cso.shez.app in `approvedPrivateProjects`. The owner also approved the production and development KASH CMS addresses; these are labelled separately from public live demos. KASH.lv, the other public KASH sites and ten live apps have separately approved summaries in `approvedPrivateProjects`; the apps use owner-approved custom subdomains, verified on 2026-12-06; private source links, client details, admin/development URLs, and repository activity remain excluded. Confidential names are excluded from public GitHub imports even if visibility changes. The public CV contains no private project details. Changes merged to `main` are tested by GitHub Actions and accumulate until an explicit production release. No employer biography or affiliations should be added to the portfolio, SEO metadata, or project descriptions.
 
 ## C · Live applications
 
 | Application | Live address | Public source |
 | --- | --- | --- |
 | Chrono-Syndicate (private source) | https://cso.shez.app | Not published |
-| KASH CMS (unavailable when checked) | https://cms.kash.lv | Not published |
+| KASH CMS (sign-in required) | https://cms.kash.lv | Not published |
 | KASH CMS development (sign-in required) | https://cms.dev.kash.lv | Not published |
 | KASH.lv (private source) | https://kash.lv | Not published |
+| KASH Health (private source) | https://health.kash.lv | Not published |
+| KASH Donate (private source) | https://donate.kash.lv | Not published |
+| KASH Status (private source) | https://status.kash.lv | Not published |
+| KASH Support (sign-in required) | https://support.kash.lv | Not published |
 | Foresight (private source) | https://foresight.shez.app | Not published |
 | Citewise (private source) | https://citewise.shez.app | Not published |
 | Fluentalk (private source) | https://fluentalk.shez.app | Not published |
@@ -120,6 +124,8 @@ Keep biographical copy and social links in `src/content/portfolio.ts`, and publi
 | Kerbside (private source) | https://kerbside.shez.app | Not published |
 | OSINT | https://osint.shez.app | https://github.com/mohamedshez/worldosview |
 | WorldviewOS | https://worldviewos.shez.app | https://github.com/mohamedshez/worldview-ui |
+| RTFMT | https://rtfmt.shez.app | https://github.com/mohamedshez/rtfmt |
+| Status | https://status.shez.app | https://github.com/mohamedshez/status-apps |
 | shez.app | https://www.shez.app | https://github.com/mohamedshez/me |
 | Todo | https://todo.shez.app | https://github.com/mohamedshez/todo-app-nextjs |
 
