@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
 };
 
+// Browser extensions can empty inline scripts before React hydrates, so the theme script opts out of the mismatch check.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}><head><script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('shez-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}" }} /></head><body><DailyRefresh /><Shell buildVersion={<BuildVersion />}>{children}</Shell>{(process.env.VERCEL || process.env.VERCEL_PROJECT_ID) && <Analytics />}</body></html>;
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}><head><script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('shez-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}" }} /></head><body><DailyRefresh /><Shell buildVersion={<BuildVersion />}>{children}</Shell>{(process.env.VERCEL || process.env.VERCEL_PROJECT_ID) && <Analytics />}</body></html>;
 }
