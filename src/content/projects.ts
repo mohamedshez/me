@@ -238,6 +238,11 @@ export const applications: AppProject[] = [
     summary: "A responsive, map-first workspace for exploring open-source intelligence, built with Next.js and available as an installable web app.",
     url: "https://osint.shez.app", liveCheckedAt: "2026-12-03", repository: "worldosview",
     technologies: ["Next.js", "TypeScript", "PWA"], responsibility: "Personal project with an upstream foundation",
+    caseStudy: {
+      problem: "Flights, ships, storms, earthquakes, fires, outages, and news are usually spread across separate websites, so it is hard to see what is happening in one place.",
+      role: "I adapted OSIRIS, an open-source project by simplifaisoul released under the MIT licence. I gave this version its own identity, a phone layout, an installable web app, privacy-safe defaults, and mobile apps.",
+      result: "One live map that brings those sources together. The core feeds work without any API keys, and tests, type checks, a build, and a dependency audit guard each release.",
+    },
     notes: ["Map-first interface for exploring open-source intelligence.", "Responsive application with progressive web app support.", "The public repository credits its upstream foundation. See GitHub for attribution and implementation details."],
   },
   {
@@ -266,6 +271,11 @@ export const applications: AppProject[] = [
     summary: "One page showing whether each app behind shez.app is online, with response times and uptime history.",
     url: "https://status.shez.app", liveCheckedAt: "2026-12-19", repository: "status-apps",
     technologies: ["JavaScript", "GitHub Actions", "GitHub Pages"], responsibility: "Personal web application",
+    caseStudy: {
+      problem: "I run a growing number of small websites, and I wanted one place that answers a simple question: is everything online today?",
+      role: "I designed and built the checker, the history, and the page, and chose a once-a-day schedule to keep hosting costs down.",
+      result: "A public status page with no server, database, or stored keys behind it. It keeps 90 days of history and tells apart a site that is down from one that simply cannot be checked.",
+    },
     notes: ["Checks each public website on a schedule and keeps its recent history.", "A sortable table covers status, response time and uptime.", "A static page with no server to run or pay for."],
   },
   {
@@ -273,6 +283,11 @@ export const applications: AppProject[] = [
     summary: "This portfolio: public projects refreshed daily, accessible project browsing, and tested, versioned production releases.",
     url: "https://www.shez.app", liveCheckedAt: "2026-12-03", repository: "me",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"], responsibility: "Design, development & maintenance",
+    caseStudy: {
+      problem: "A portfolio goes out of date as soon as the next project ships, and updating it by hand is easy to put off.",
+      role: "I design, build, and maintain the whole site, from the interface and accessibility to the tests and the release process.",
+      result: "Public project details refresh from GitHub every day without a new deployment. Private work appears only when I have approved the wording, and each release is tested and versioned before it goes live.",
+    },
     notes: ["A searchable directory of public personal projects.", "GitHub metadata refreshes daily without creating a deployment.", "Production releases are tested and versioned through GitHub Actions."],
   },
 ];

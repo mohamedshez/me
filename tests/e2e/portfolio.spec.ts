@@ -295,3 +295,48 @@ test("directory sorting resets pagination and reverses on desktop and mobile", a
   expect(reversed[0]).not.toBe(first[0]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+
+test("shared links and search engines get a preview image, one address and valid profile data", async ({ page, request }) => {
+  for (const [route, title] of [["/", "Mohamed Shez - Senior Full-Stack Engineer"], ["/about", "About | Mohamed Shez"], ["/projects", "Projects | Mohamed Shez"], ["/work/osint", "WorldOSView"]]) {
+    await page.goto(route);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.shez.app${route === "/" ? "" : route}`);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", title);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://www.shez.app/images/share-card.png");
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  }
+  await page.goto("/");
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').innerHTML());
+  expect(data["@graph"].map((item: { "@type": string }) => item["@type"])).toEqual(["WebSite", "Person"]);
+  for (const [path, type] of [["/images/share-card.png", "image/png"], ["/favicon.ico", "image/x-icon"]]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain(type);
+  }
+});
+
+test("the content security policy is sent and blocks nothing the site uses", async ({ page }) => {
+  const blocked: string[] = [];
+  page.on("console", message => { if (/content security policy/i.test(message.text())) blocked.push(message.text()); });
+  for (const route of ["/", "/about", "/projects", "/sitemap", "/work/osint", "/work/kash-lv"]) {
+    const response = await page.goto(route);
+    const policy = response?.headers()["content-security-policy"] ?? "";
+    expect(policy).toContain("default-src 'self'");
+    expect(policy).toContain("frame-ancestors 'none'");
+    expect(policy).not.toContain("unsafe-eval");
+    await page.waitForLoadState("networkidle");
+  }
+  expect(blocked).toEqual([]);
+});
+
+test("case studies appear on public projects and stay off private ones", async ({ page }, info) => {
+  for (const slug of ["osint", "status-apps", "shez-portfolio"]) {
+    await page.goto(`/work/${slug}`);
+    const study = page.getByRole("region", { name: "Case study." });
+    await expect(study.getByRole("term")).toHaveText(["The problem", "My role", "The result"]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (slug === "osint") await page.screenshot({ path: `artifacts/case-study-${info.project.name}.png`, fullPage: true });
+  }
+  await page.goto("/work/kash-lv");
+  await expect(page.getByRole("region", { name: "Case study." })).toHaveCount(0);
+});

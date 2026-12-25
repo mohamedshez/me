@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getPublicPortfolio } from "@/lib/github";
 import { formatDate } from "@/lib/format";
+import { shareMetadata } from "@/lib/seo";
 import { ExternalLink } from "@/components/shared";
 import { ProjectGallery } from "@/components/project-gallery";
 export const dynamic = "force-dynamic";
@@ -11,7 +12,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { repository } = await params;
   const feed = await getPublicPortfolio();
   const repo = feed.byName.get(repository);
-  return repo ? { title: repo.name, description: repo.description || `Explore ${repo.name}, a public repository by Mohamed Shez.`, alternates: { canonical: `/projects/${repo.name}` } } : { title: "Project unavailable", robots: { index: false, follow: false } };
+  const description = repo?.description || `Explore ${repo?.name}, a public repository by Mohamed Shez.`;
+  return repo ? { title: repo.name, description, ...shareMetadata(repo.name, description, `/projects/${repo.name}`) } : { title: "Project unavailable", robots: { index: false, follow: false } };
 }
 export default async function RepositoryPage({ params }: Props) {
   const { repository } = await params;

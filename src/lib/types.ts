@@ -31,5 +31,6 @@ export type AppProject = {
   sourceVisibility?: "private";
   technologies: string[];
   responsibility: string;
+  caseStudy?: { problem: string; role: string; result: string };
   notes: string[];
 };

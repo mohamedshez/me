@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { PortraitImage } from "@/components/portrait-image";
@@ -6,8 +7,10 @@ import { person } from "@/content/portfolio";
 import { ContactSection, ExternalLink } from "@/components/shared";
 import { RecentWork } from "@/components/recent-work";
 import { getPortrait, getPublicPortfolio } from "@/lib/github";
+import { profileJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 async function Portrait() {
   return <PortraitImage portrait={await getPortrait()} />;
 }
@@ -35,6 +38,7 @@ async function WorkSections() {
 
 export default function HomePage() {
   return <>
+    <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileJsonLd()) }} />
     <section className="hero blueprint-grid"><div className="site-container hero-grid">
       <div className="hero-copy">
         <div className="eyebrow line-label">SENIOR FULL-STACK ENGINEER</div>
