@@ -235,6 +235,10 @@
   .detail-description { @apply grid gap-[40px] mt-[25px]; grid-template-columns: 1fr 1.8fr; }
   .detail-description ul { @apply pl-[23px] text-muted; }
   .detail-description li { @apply mb-[12px] pl-[5px]; }
+  .case-study { @apply mb-[42px]; }
+  .case-study dl { @apply grid gap-[24px] m-0 pl-[28px]; }
+  .case-study dt { @apply text-blue mb-[6px]; font: .875rem/1.6 var(--font-mono),monospace; }
+  .case-study dd { @apply m-0 text-muted; }
   .environments { @apply mt-[52px] pt-[32px] border-t border-line; }
   .environments h2 { margin: 18px 0; }
   .environments>p { @apply max-w-[780px]; }

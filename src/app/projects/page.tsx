@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import { getPublicPortfolio } from "@/lib/github";
 import { buildDirectory, buildConfidentialDirectory } from "@/lib/directory";
 import type { Metadata } from "next";
+import { shareMetadata } from "@/lib/seo";
 import { ProjectDirectory } from "@/components/project-directory";
 import { confidentialProjects } from "@/content/private-projects";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Projects", description: "Explore Mohamed Shez’s live applications and automatically updated public project directory.", alternates: { canonical: "/projects" } };
+const description = "Explore Mohamed Shez’s live applications and automatically updated public project directory.";
+export const metadata: Metadata = { title: "Projects", description, ...shareMetadata("Projects | Mohamed Shez", description, "/projects") };
 async function Directory() {
   const feed = await getPublicPortfolio();
   const entries = [
