@@ -1,8 +1,7 @@
 name: Portfolio CI and deployment
 on:
-  push:
-    branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       release:
@@ -18,7 +17,7 @@ concurrency:
 
 jobs:
   checks:
-    if: github.event_name != 'workflow_dispatch' || !inputs.release || github.ref != 'refs/heads/main'
+    if: github.event.pull_request.draft != true && (github.event_name != 'workflow_dispatch' || !inputs.release || github.ref != 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
