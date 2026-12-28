@@ -234,5 +234,36 @@
       "kind": "Documentation screenshot",
       "reviewedAt": "2026-12-04"
     }
+  ],
+  "deskmood": [
+    {
+      "src": "/projects/deskmood/looks-light.jpg",
+      "width": 1680,
+      "height": 1140,
+      "alt": "Deskmood \u2014 looks page, light theme",
+      "title": "Deskmood \u2014 looks page, light theme",
+      "kind": "Public README screenshot",
+      "reviewedAt": "2026-12-29"
+    },
+    {
+      "src": "/projects/deskmood/home-dark.jpg",
+      "width": 1680,
+      "height": 1140,
+      "alt": "Deskmood \u2014 home page, dark theme",
+      "title": "Deskmood \u2014 home page, dark theme",
+      "kind": "Public README screenshot",
+      "reviewedAt": "2026-12-29"
+    }
+  ],
+  "status-apps": [
+    {
+      "src": "/projects/previews/status-apps-home.jpg",
+      "width": 1348,
+      "height": 926,
+      "alt": "Status \u2014 service overview",
+      "title": "Status \u2014 service overview",
+      "kind": "Website screenshot",
+      "reviewedAt": "2026-12-29"
+    }
   ]
 }
