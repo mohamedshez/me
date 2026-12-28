@@ -1,6 +1,6 @@
 # Project gallery sources
 
-Reviewed 2026-12-04. Website and source previews were captured in a fresh, signed-out browser. Images are unmodified. Never include authenticated account content, private source, admin environments, excluded projects, or employer references. Review pixels as well as captions before publishing.
+Reviewed 2026-12-04. Website and source previews were captured in a fresh, signed-out browser. Images are unmodified unless noted. Never include authenticated account content, private source, admin environments, excluded projects, or employer references. Review pixels as well as captions before publishing.
 
 | Project | Image source |
 | --- | --- |
@@ -23,6 +23,8 @@ Reviewed 2026-12-04. Website and source previews were captured in a fresh, signe
 | todo-app-nextjs | Published screenshots linked in https://github.com/mohamedshez/todo-app-nextjs/blob/main/README.md |
 | me | https://www.shez.app/ |
 | worldosview | https://osint.shez.app/docs (documentation, not the map UI) |
+| deskmood | Published screenshots linked in https://github.com/mohamedshez/deskmood/blob/main/README.md, converted from WebP to JPEG (added 2026-12-29) |
+| status-apps | Local build of https://status.shez.app/, with real check results (added 2026-12-29) |
 
 Cohort Diff Tool uses only the reviewed repository overview viewport. Do not replace it with an unreviewed full-page README capture.
 Worldview uses a public repository preview because the capture browser could not render its WebGL globe.

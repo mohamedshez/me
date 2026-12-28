@@ -122,6 +122,7 @@ Keep biographical copy and social links in `src/content/portfolio.ts`, and publi
 | Hearthside (private source) | https://hearthside.shez.app | Not published |
 | Roomloom (private source) | https://roomloom.shez.app | Not published |
 | Kerbside (private source) | https://kerbside.shez.app | Not published |
+| Deskmood | https://deskmood.shez.app | https://github.com/mohamedshez/deskmood |
 | OSINT | https://osint.shez.app | https://github.com/mohamedshez/worldosview |
 | WorldviewOS | https://worldviewos.shez.app | https://github.com/mohamedshez/worldview-ui |
 | RTFMT | https://rtfmt.shez.app | https://github.com/mohamedshez/rtfmt |
