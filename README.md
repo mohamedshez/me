@@ -86,13 +86,13 @@ flowchart LR
 ```
 
 - The complete public repository inventory comes from `api.github.com/users/mohamedshez/repos`, including pagination. New repositories, descriptions, technologies, links, archive status, forks, and push dates update automatically.
-- Next.js Data Cache retains the normalized feed for **24 hours**. After it expires, the next request triggers revalidation. This is request-driven daily refresh, not a midnight job; an idle website makes no scheduled GitHub requests.
+- Next.js Data Cache retains the normalized feed for **24 hours**. After it expires, the next request loads a new list from GitHub for that visit and refreshes the cache. This is request-driven daily refresh, not a midnight job; an idle website makes no scheduled GitHub requests.
 - A visible tab left open refreshes its server-rendered content once every 24 hours. There is no five-minute polling or refresh-on-focus.
 - The homepage highlights the three most recently pushed non-fork, non-archived repositories within the last 180 days, excluding this portfolio repository. Dates are repository push dates, not claims about authorship or contributions.
 - Selected public projects receive curated summaries, technologies, and checked demo links. Public-source curated projects must also exist in the current public repository feed; missing, hidden, archived, or forked entries are omitted. KASH.lv is an explicitly approved private-source product summary with a public website link. Chrono-Syndicate: Ouroboros has an owner-approved concept-stage PC game summary and no links. All approved entries share one searchable, paginated directory and total, including a Private projects filter. Other approved private projects appear as names plus “Private · Confidential” only, with no links, details, activity, or detail routes.
 - Add the `portfolio-hide` GitHub topic to a public repository to omit it on the next daily refresh.
 - An upstream fork is labelled as a fork; its upstream homepage is not promoted as a personally owned live application.
-- A public snapshot is usable for up to 24 hours. An expired or unavailable snapshot shows an honest unavailable state and omits public-feed project details, including their curated routes; independently approved private-source summaries do not depend on that feed. Visibility changes can take up to 24 hours to propagate; refresh does not claim instantaneous removal.
+- A public snapshot is usable for up to 24 hours. An expired snapshot is never shown. If GitHub cannot be reached to replace it, the site shows an honest unavailable state and omits public-feed project details, including their curated routes; independently approved private-source summaries do not depend on that feed. Visibility changes can take up to 24 hours to propagate; refresh does not claim instantaneous removal.
 
 ### Personal-only content policy
 
