@@ -2,7 +2,8 @@ import "server-only";
 import { resolveProjectDetail } from "./project-detail";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
-import { CACHE_SECONDS, GITHUB_OWNER, normalizeRepositories, isFreshFeed } from "./repositories";
+import { CACHE_SECONDS, GITHUB_OWNER, normalizeRepositories } from "./repositories";
+import { createFreshFeedReader } from "./fresh-feed";
 import { indexRepositories } from "./directory";
 import { AVATAR_URL, FALLBACK_PORTRAIT, portraitFromResponse } from "./portrait";
 import type { Portrait } from "./portrait";
@@ -36,7 +37,7 @@ export const getPortrait = cache(async (): Promise<Portrait> => {
   return FALLBACK_PORTRAIT;
 });
 
-const loadRepositories = unstable_cache(async (): Promise<ProjectFeed> => {
+async function fetchRepositories(): Promise<ProjectFeed> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
     "User-Agent": "shez-personal-portfolio",
@@ -54,13 +55,15 @@ const loadRepositories = unstable_cache(async (): Promise<ProjectFeed> => {
     if (data.length < 100) return { repositories: normalizeRepositories(all), fetchedAt: new Date().toISOString(), status: "available" };
   }
   throw new Error("Repository pagination limit exceeded");
-}, [PROJECT_CACHE_TAG, GITHUB_OWNER], { revalidate: CACHE_SECONDS, tags: [PROJECT_CACHE_TAG] });
+}
+
+const loadRepositories = unstable_cache(fetchRepositories, [PROJECT_CACHE_TAG, GITHUB_OWNER], { revalidate: CACHE_SECONDS, tags: [PROJECT_CACHE_TAG] });
+
+const readFreshFeed = createFreshFeedReader(loadRepositories, fetchRepositories);
 
 export const getProjectFeed = cache(async (): Promise<ProjectFeed> => {
   try {
-    const feed = await loadRepositories();
-    if (!isFreshFeed(feed.fetchedAt)) throw new Error("Public feed expired");
-    return feed;
+    return await readFreshFeed();
   }
   catch {
     // No stale inventory, static project fallback, or private API fallback.
